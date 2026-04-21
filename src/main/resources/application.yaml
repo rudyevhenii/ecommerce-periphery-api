@@ -1,3 +1,8 @@
 spring:
   application:
     name: ecommerce-periphery-api
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/periphery_db
+    password: postgres
+    username: postgres
