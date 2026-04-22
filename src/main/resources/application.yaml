@@ -1,8 +1,18 @@
 spring:
   application:
     name: ecommerce-periphery-api
-
   datasource:
     url: jdbc:postgresql://localhost:5432/periphery_db
     password: postgres
     username: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  flyway:
+    locations:
+      - "classpath:/db/migration/schema"
+      - "classpath:/db/migration/data"
