@@ -16,3 +16,9 @@ spring:
     locations:
       - "classpath:/db/migration/schema"
       - "classpath:/db/migration/data"
+
+security:
+  jwt:
+    secret-key: ${SECRET_TOKEN}
+    access-token-expiration: ${ACCESS_TOKEN:3600000}
+    refresh-token-expiration: ${REFRESH_TOKEN:604800000}
