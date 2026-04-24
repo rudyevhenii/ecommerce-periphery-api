@@ -6,8 +6,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class EcommercePeripheryApiApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(EcommercePeripheryApiApplication.class, args);
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(EcommercePeripheryApiApplication.class, args);
+    }
 
 }

@@ -65,7 +65,7 @@ public class JwtServiceImpl implements JwtService {
 
     private boolean isTokenExpired(String token) {
         return extractClaims(Claims::getIssuedAt, token)
-                .before(Date.from(Instant.now()));
+                .after(Date.from(Instant.now()));
     }
 
     private <T> T extractClaims(Function<Claims, T> claimsFunc, String token) {

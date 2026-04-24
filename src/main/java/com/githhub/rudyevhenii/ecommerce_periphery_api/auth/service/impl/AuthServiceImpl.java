@@ -10,8 +10,11 @@ import com.githhub.rudyevhenii.ecommerce_periphery_api.common.GeneratorUtils;
 import com.githhub.rudyevhenii.ecommerce_periphery_api.exception.JwtTokenExpirationException;
 import com.githhub.rudyevhenii.ecommerce_periphery_api.exception.UserAlreadyExistsException;
 import com.githhub.rudyevhenii.ecommerce_periphery_api.exception.UserNotFoundException;
+import com.githhub.rudyevhenii.ecommerce_periphery_api.user.RoleEntity;
+import com.githhub.rudyevhenii.ecommerce_periphery_api.user.RoleType;
 import com.githhub.rudyevhenii.ecommerce_periphery_api.user.UserEntity;
 import com.githhub.rudyevhenii.ecommerce_periphery_api.user.mapper.UserMapper;
+import com.githhub.rudyevhenii.ecommerce_periphery_api.user.repository.RoleRepository;
 import com.githhub.rudyevhenii.ecommerce_periphery_api.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -20,6 +23,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -31,11 +36,15 @@ public class AuthServiceImpl implements AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
+    private final RoleRepository roleRepository;
 
     @Override
     public TokenResponseDto register(RegisterRequestDto request) {
         validateUserExists(request.getEmail());
-        UserEntity savedEntity = userRepository.save(mapper.toEntity(request, generator, passwordEncoder));
+        RoleEntity roleEntity = roleRepository.findByName(RoleType.USER)
+                .orElseThrow(() -> new IllegalStateException("Role USER not found in database"));
+
+        UserEntity savedEntity = userRepository.save(toEntity(request, roleEntity));
 
         return generateTokens(savedEntity);
     }
@@ -54,13 +63,23 @@ public class AuthServiceImpl implements AuthService {
     public TokenResponseDto refreshToken(RefreshTokenRequestDto refreshToken) {
         String email = jwtService.extractEmail(refreshToken.getRefreshToken());
         UserEntity userEntity = userRepository.findByEmail(email)
-                .orElseThrow(() -> new UserNotFoundException("User does not exist with email: %s"
-                        .formatted(email)));
+                .orElseThrow(() -> new UserNotFoundException("User does not exist with email: %s".formatted(email)));
 
         if (!jwtService.isTokenValid(refreshToken.getRefreshToken(), userEntity)) {
             throw new JwtTokenExpirationException("Token is invalid for this user");
         }
         return generateTokens(userEntity);
+    }
+
+    private UserEntity toEntity(RegisterRequestDto request, RoleEntity roleEntity) {
+        return UserEntity.builder()
+                .email(request.getEmail())
+                .password(passwordEncoder.encode(request.getPassword()))
+                .firstName(request.getFirstName())
+                .lastName(request.getLastName())
+                .createdAt(generator.now())
+                .roles(List.of(roleEntity))
+                .build();
     }
 
     private TokenResponseDto generateTokens(UserDetails userDetails) {

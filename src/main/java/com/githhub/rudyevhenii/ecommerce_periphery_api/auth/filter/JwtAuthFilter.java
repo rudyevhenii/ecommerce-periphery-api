@@ -1,7 +1,6 @@
 package com.githhub.rudyevhenii.ecommerce_periphery_api.auth.filter;
 
 import com.githhub.rudyevhenii.ecommerce_periphery_api.auth.service.JwtService;
-import com.githhub.rudyevhenii.ecommerce_periphery_api.user.service.UserService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
