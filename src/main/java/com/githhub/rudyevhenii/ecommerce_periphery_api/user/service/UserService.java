@@ -5,6 +5,7 @@ import com.githhub.rudyevhenii.ecommerce_periphery_api.user.UserEntity;
 import com.githhub.rudyevhenii.ecommerce_periphery_api.user.dto.ChangePasswordRequestDto;
 import com.githhub.rudyevhenii.ecommerce_periphery_api.user.dto.UpdateProfileRequestDto;
 import com.githhub.rudyevhenii.ecommerce_periphery_api.user.dto.UserResponseDto;
+import org.springframework.security.core.userdetails.UserDetailsService;
 
 import java.util.UUID;
 

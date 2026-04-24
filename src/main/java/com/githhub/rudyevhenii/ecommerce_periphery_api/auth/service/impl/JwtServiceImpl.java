@@ -1,7 +1,11 @@
 package com.githhub.rudyevhenii.ecommerce_periphery_api.auth.service.impl;
 
 import com.githhub.rudyevhenii.ecommerce_periphery_api.auth.service.JwtService;
+import com.githhub.rudyevhenii.ecommerce_periphery_api.exception.InvalidJwtTokenException;
+import com.githhub.rudyevhenii.ecommerce_periphery_api.exception.JwtTokenExpirationException;
 import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.ExpiredJwtException;
+import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
@@ -65,11 +69,18 @@ public class JwtServiceImpl implements JwtService {
     }
 
     private <T> T extractClaims(Function<Claims, T> claimsFunc, String token) {
-        Claims payload = Jwts.parser()
-                .verifyWith(signWithSecretKey())
-                .build()
-                .parseSignedClaims(token)
-                .getPayload();
+        Claims payload;
+        try {
+            payload = Jwts.parser()
+                    .verifyWith(signWithSecretKey())
+                    .build()
+                    .parseSignedClaims(token)
+                    .getPayload();
+        } catch (ExpiredJwtException e) {
+            throw new JwtTokenExpirationException("Jwt token has expired");
+        } catch (JwtException e) {
+            throw new InvalidJwtTokenException("Invalid Jwt token");
+        }
 
         return claimsFunc.apply(payload);
     }
