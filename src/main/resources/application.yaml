@@ -1,8 +1,8 @@
 spring:
   application:
-    name: ecommerce-periphery-api
+    name: ecommerce-stationery-api
   datasource:
-    url: jdbc:postgresql://localhost:5432/periphery_db
+    url: jdbc:postgresql://localhost:5432/stationery_db
     password: postgres
     username: postgres
     driver-class-name: org.postgresql.Driver

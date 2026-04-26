@@ -1,1 +1,1 @@
-rootProject.name = "ecommerce-periphery-api"
+rootProject.name = "ecommerce-stationery-api"

@@ -1,13 +1,13 @@
 services:
   db:
     image: postgres:16-alpine
-    container_name: periphery-db
+    container_name: stationery-db
     ports:
       - '5432:5432'
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: periphery_db
+      POSTGRES_DB: stationery_db
 #    volumes:
 #      - postgres_data:/var/lib/postgres/data
 
