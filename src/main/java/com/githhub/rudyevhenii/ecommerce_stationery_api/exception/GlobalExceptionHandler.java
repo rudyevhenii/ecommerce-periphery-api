@@ -30,15 +30,15 @@ public class GlobalExceptionHandler {
                 .body(buildErrorResponse(e.getMessage(), status));
     }
 
-    @ExceptionHandler(UserAlreadyExistsException.class)
-    public ResponseEntity<ErrorResponse> handleException(UserAlreadyExistsException e) {
+    @ExceptionHandler(ResourceAlreadyExistsException.class)
+    public ResponseEntity<ErrorResponse> handleException(ResourceAlreadyExistsException e) {
         HttpStatus status = HttpStatus.CONFLICT;
         return ResponseEntity.status(status)
                 .body(buildErrorResponse(e.getMessage(), status));
     }
 
-    @ExceptionHandler(UserNotFoundException.class)
-    public ResponseEntity<ErrorResponse> handleException(UserNotFoundException e) {
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleException(ResourceNotFoundException e) {
         HttpStatus status = HttpStatus.NOT_FOUND;
         return ResponseEntity.status(status)
                 .body(buildErrorResponse(e.getMessage(), status));

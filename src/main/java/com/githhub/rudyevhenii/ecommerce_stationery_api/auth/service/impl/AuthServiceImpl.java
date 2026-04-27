@@ -8,8 +8,8 @@ import com.githhub.rudyevhenii.ecommerce_stationery_api.auth.service.AuthService
 import com.githhub.rudyevhenii.ecommerce_stationery_api.auth.service.JwtService;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.common.GeneratorUtils;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.exception.JwtTokenExpirationException;
-import com.githhub.rudyevhenii.ecommerce_stationery_api.exception.UserAlreadyExistsException;
-import com.githhub.rudyevhenii.ecommerce_stationery_api.exception.UserNotFoundException;
+import com.githhub.rudyevhenii.ecommerce_stationery_api.exception.ResourceAlreadyExistsException;
+import com.githhub.rudyevhenii.ecommerce_stationery_api.exception.ResourceNotFoundException;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.user.RoleEntity;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.user.RoleType;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.user.UserEntity;
@@ -63,7 +63,7 @@ public class AuthServiceImpl implements AuthService {
     public TokenResponseDto refreshToken(RefreshTokenRequestDto refreshToken) {
         String email = jwtService.extractEmail(refreshToken.getRefreshToken());
         UserEntity userEntity = userRepository.findByEmail(email)
-                .orElseThrow(() -> new UserNotFoundException("User does not exist with email: %s".formatted(email)));
+                .orElseThrow(() -> new ResourceNotFoundException("User does not exist with email: %s".formatted(email)));
 
         if (!jwtService.isTokenValid(refreshToken.getRefreshToken(), userEntity)) {
             throw new JwtTokenExpirationException("Token is invalid for this user");
@@ -91,7 +91,7 @@ public class AuthServiceImpl implements AuthService {
 
     private void validateUserExists(String email) {
         if (userRepository.existsByEmail(email)) {
-            throw new UserAlreadyExistsException("User already exists with email: %s".formatted(email));
+            throw new ResourceAlreadyExistsException("User already exists with email: %s".formatted(email));
         }
     }
 }

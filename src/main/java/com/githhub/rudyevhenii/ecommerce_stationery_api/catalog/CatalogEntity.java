@@ -15,6 +15,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -38,6 +39,11 @@ public class CatalogEntity {
 
     @Column(nullable = false)
     private String description;
+
+    @Column(nullable = false)
+    private Instant createdAt;
+
+    private Instant updatedAt;
 
     @OneToMany(mappedBy = "catalog", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default

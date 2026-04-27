@@ -1,6 +1,6 @@
 package com.githhub.rudyevhenii.ecommerce_stationery_api.auth.config;
 
-import com.githhub.rudyevhenii.ecommerce_stationery_api.exception.UserNotFoundException;
+import com.githhub.rudyevhenii.ecommerce_stationery_api.exception.ResourceNotFoundException;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
@@ -16,7 +16,7 @@ public class UserDetailsServiceConfig {
     @Bean
     public UserDetailsService loadUserByUsername() {
         return email -> userRepository.findByEmail(email)
-                .orElseThrow(() -> new UserNotFoundException("User does not exist with email: %s"
+                .orElseThrow(() -> new ResourceNotFoundException("User does not exist with email: %s"
                         .formatted(email)));
     }
 }
