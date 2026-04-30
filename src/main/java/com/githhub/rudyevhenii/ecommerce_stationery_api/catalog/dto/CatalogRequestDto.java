@@ -1,15 +1,15 @@
 package com.githhub.rudyevhenii.ecommerce_stationery_api.catalog.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
-public class CatalogRequestDto {
-    private String name;
-    private String description;
+public record CatalogRequestDto(
+    @NotBlank(message = "Catalog name is required")
+    @Size(min = 3, max = 100, message = "Catalog name must be between 3 and 100 characters")
+    String name,
+
+    @NotBlank(message = "Description is required")
+    @Size(max = 500, message = "Description cannot exceed 500 characters")
+    String description
+) {
 }
