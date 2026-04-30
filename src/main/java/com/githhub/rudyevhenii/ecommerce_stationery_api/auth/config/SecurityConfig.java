@@ -29,9 +29,10 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(registry ->
                         registry.requestMatchers("/api/auth/**").permitAll()
-                                .requestMatchers(HttpMethod.GET, "/api/catalogs").permitAll()
-                                .requestMatchers(HttpMethod.GET, "/api/catalogs/**").permitAll()
-                                .requestMatchers("/api/v1/catalogs/**").hasRole("ADMIN")
+                                .requestMatchers(HttpMethod.GET, "/api/catalogs", "/api/catalogs/**").permitAll()
+                                .requestMatchers("/api/catalogs/**").hasRole("ADMIN")
+                                .requestMatchers(HttpMethod.GET, "/api/products", "/api/products/**").permitAll()
+                                .requestMatchers("/api/products/**").hasRole("ADMIN")
                                 .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)

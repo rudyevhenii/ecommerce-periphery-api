@@ -1,0 +1,66 @@
+package com.githhub.rudyevhenii.ecommerce_stationery_api.product;
+
+import com.githhub.rudyevhenii.ecommerce_stationery_api.product.dto.CreateProductDto;
+import com.githhub.rudyevhenii.ecommerce_stationery_api.product.dto.ProductDto;
+import com.githhub.rudyevhenii.ecommerce_stationery_api.product.dto.UpdateProductDto;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.UUID;
+
+@RestController
+@RequestMapping("/api/products")
+@RequiredArgsConstructor
+public class ProductController {
+
+    private final ProductService productService;
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ProductDto> getProductById(@PathVariable UUID id) {
+        ProductDto response = productService.getProductById(id);
+
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<ProductDto>> getAllProducts() {
+        List<ProductDto> response = productService.getAllProducts();
+
+        return ResponseEntity.ok(response);
+    }
+
+    @PostMapping
+    public ResponseEntity<ProductDto> createProduct(@Valid @RequestBody CreateProductDto dto) {
+        ProductDto created = productService.createProduct(dto);
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(created);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ProductDto> updateProduct(
+            @PathVariable UUID id,
+            @Valid @RequestBody UpdateProductDto dto) {
+        ProductDto response = productService.updateProduct(id, dto);
+
+        return ResponseEntity.ok(response);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteProduct(@PathVariable UUID id) {
+        productService.deleteProduct(id);
+
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/catalog/{catalogId}")
+    public ResponseEntity<List<ProductDto>> getProductsByCatalogId(@PathVariable UUID catalogId) {
+        List<ProductDto> response = productService.getProductsByCatalogId(catalogId);
+
+        return ResponseEntity.ok(response);
+    }
+}

@@ -37,21 +37,19 @@ public class ProductEntity {
     @Column(nullable = false, unique = true)
     private String name;
 
-    @Column(nullable = false)
+    @Column(columnDefinition = "TEXT")
     private String description;
 
     @Column(nullable = false)
     private BigDecimal price;
 
     @Column(nullable = false)
-    private String brand;
+    private Integer stockQuantity;
 
-    @Column(nullable = false)
-    private int stockQuantity;
-
-    @Column(nullable = false)
+    @Column(name = "created_at", updatable = false)
     private Instant createdAt;
 
+    @Column(name = "updated_at")
     private Instant updatedAt;
 
     @ManyToOne(fetch = FetchType.LAZY)
