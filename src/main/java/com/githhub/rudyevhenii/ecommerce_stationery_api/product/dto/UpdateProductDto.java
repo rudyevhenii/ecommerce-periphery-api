@@ -8,18 +8,18 @@ import java.math.BigDecimal;
 import java.util.UUID;
 
 public record UpdateProductDto(
-    @Size(min = 3, max = 100, message = "Product name must be between 3 and 100 characters")
-    String name,
+        @Size(min = 3, max = 100, message = "Product name must be between 3 and 100 characters")
+        String name,
 
-    @Size(max = 500, message = "Description cannot exceed 500 characters")
-    String description,
+        @Size(max = 500, message = "Description cannot exceed 500 characters")
+        String description,
 
-    @DecimalMin(value = "0.01", message = "Price must be greater than 0")
-    BigDecimal price,
+        @DecimalMin(value = "0.01", message = "Price must be greater than 0")
+        BigDecimal price,
 
-    @Min(value = 0, message = "Stock quantity cannot be negative")
-    Integer stockQuantity,
+        @Min(value = 0, message = "Stock quantity cannot be negative")
+        Integer stockQuantity,
 
-    UUID catalogId
+        UUID catalogId
 ) {
 }

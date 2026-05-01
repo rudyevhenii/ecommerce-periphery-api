@@ -11,7 +11,6 @@ import com.githhub.rudyevhenii.ecommerce_stationery_api.product.mapper.ProductMa
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import tools.jackson.databind.cfg.MapperBuilder;
 
 import java.util.List;
 import java.util.UUID;
