@@ -1,19 +1,16 @@
-package com.githhub.rudyevhenii.ecommerce_stationery_api.auth.service.impl;
+package com.githhub.rudyevhenii.ecommerce_stationery_api.auth;
 
 import com.githhub.rudyevhenii.ecommerce_stationery_api.auth.dto.LoginRequestDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.auth.dto.RefreshTokenRequestDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.auth.dto.RegisterRequestDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.auth.dto.TokenResponseDto;
-import com.githhub.rudyevhenii.ecommerce_stationery_api.auth.service.AuthService;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.auth.service.JwtService;
-import com.githhub.rudyevhenii.ecommerce_stationery_api.common.GeneratorUtils;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.exception.JwtTokenExpirationException;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.exception.ResourceAlreadyExistsException;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.exception.ResourceNotFoundException;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.user.RoleEntity;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.user.RoleType;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.user.UserEntity;
-import com.githhub.rudyevhenii.ecommerce_stationery_api.user.mapper.UserMapper;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.user.repository.RoleRepository;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -31,8 +28,6 @@ import java.util.List;
 public class AuthServiceImpl implements AuthService {
 
     private final UserRepository userRepository;
-    private final UserMapper mapper;
-    private final GeneratorUtils generator;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
@@ -40,7 +35,7 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public TokenResponseDto register(RegisterRequestDto request) {
-        validateUserExists(request.getEmail());
+        validateUserExists(request.email());
         RoleEntity roleEntity = roleRepository.findByName(RoleType.USER)
                 .orElseThrow(() -> new IllegalStateException("Role USER not found in database"));
 
@@ -73,11 +68,10 @@ public class AuthServiceImpl implements AuthService {
 
     private UserEntity toEntity(RegisterRequestDto request, RoleEntity roleEntity) {
         return UserEntity.builder()
-                .email(request.getEmail())
-                .password(passwordEncoder.encode(request.getPassword()))
-                .firstName(request.getFirstName())
-                .lastName(request.getLastName())
-                .createdAt(generator.now())
+                .email(request.email())
+                .password(passwordEncoder.encode(request.password()))
+                .firstName(request.firstName())
+                .lastName(request.lastName())
                 .roles(List.of(roleEntity))
                 .build();
     }
