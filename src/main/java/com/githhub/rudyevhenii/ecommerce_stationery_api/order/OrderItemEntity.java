@@ -1,6 +1,5 @@
-package com.githhub.rudyevhenii.ecommerce_stationery_api.order_item;
+package com.githhub.rudyevhenii.ecommerce_stationery_api.order;
 
-import com.githhub.rudyevhenii.ecommerce_stationery_api.order.OrderEntity;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.product.ProductEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -29,21 +28,22 @@ import java.util.UUID;
 @Entity
 @Table(name = OrderItemEntity.TABLE_NAME)
 public class OrderItemEntity {
-    public static final String TABLE_NAME = "order_item";
+    public static final String TABLE_NAME = "order_items";
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
     @Column(nullable = false)
-    private int quantity;
+    private Integer quantity;
 
     @Column(nullable = false)
     private BigDecimal priceAtPurchase;
 
-    @Column(nullable = false)
+    @Column(name = "created_at", updatable = false)
     private Instant createdAt;
 
+    @Column(name = "updated_at")
     private Instant updatedAt;
 
     @ManyToOne(fetch = FetchType.LAZY)
