@@ -21,28 +21,25 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/catalogs")
 @RequiredArgsConstructor
-public class CatalogController {
+public class CatalogController implements CatalogApi {
 
     private final CatalogService catalogService;
 
     @GetMapping
     public ResponseEntity<List<CatalogResponseDto>> getAllCatalogs() {
         List<CatalogResponseDto> response = catalogService.findAllCatalogs();
-
         return ResponseEntity.ok(response);
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<CatalogResponseDto> getCatalogById(@PathVariable UUID id) {
         CatalogResponseDto response = catalogService.findCatalogById(id);
-
         return ResponseEntity.ok(response);
     }
 
     @PostMapping
     public ResponseEntity<CatalogResponseDto> createCatalog(@Valid @RequestBody CatalogRequestDto request) {
         CatalogResponseDto response = catalogService.createCatalog(request);
-
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(response);
     }
@@ -51,15 +48,14 @@ public class CatalogController {
     public ResponseEntity<CatalogResponseDto> updateCatalog(@PathVariable UUID id,
                                                             @Valid @RequestBody CatalogRequestDto request) {
         CatalogResponseDto response = catalogService.updateCatalog(id, request);
-
         return ResponseEntity.ok(response);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteCatalog(@PathVariable UUID id) {
         catalogService.deleteCatalog(id);
-
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.noContent()
+                .build();
     }
 
 }
