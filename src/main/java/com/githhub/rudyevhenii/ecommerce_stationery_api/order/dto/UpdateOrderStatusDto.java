@@ -1,10 +1,10 @@
 package com.githhub.rudyevhenii.ecommerce_stationery_api.order.dto;
 
 import com.githhub.rudyevhenii.ecommerce_stationery_api.order.DeliveryStatus;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 public record UpdateOrderStatusDto(
-        @NotBlank(message = "Delivery status is required")
+        @NotNull(message = "Delivery status is required")
         DeliveryStatus deliveryStatus
 ) {
 }

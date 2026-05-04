@@ -33,10 +33,10 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     @Transactional
-    public OrderResponseDto createOrder(CreateOrderDto dto) {
-        UserEntity user = userRepository.findById(dto.userId())
+    public OrderResponseDto createOrder(UUID userId, CreateOrderDto dto) {
+        UserEntity user = userRepository.findById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with id: %s"
-                        .formatted(dto.userId())));
+                        .formatted(userId)));
 
         List<OrderItemEntity> items = new ArrayList<>();
         BigDecimal totalAmount = BigDecimal.ZERO;

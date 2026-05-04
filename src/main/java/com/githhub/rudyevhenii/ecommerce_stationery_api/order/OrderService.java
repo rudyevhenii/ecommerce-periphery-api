@@ -9,7 +9,7 @@ import java.util.UUID;
 
 public interface OrderService {
 
-    OrderResponseDto createOrder(CreateOrderDto dto);
+    OrderResponseDto createOrder(UUID userId, CreateOrderDto dto);
 
     List<OrderResponseDto> getOrdersByUserId(UUID userId);
 

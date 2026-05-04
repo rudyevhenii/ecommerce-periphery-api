@@ -40,8 +40,9 @@ public class OrderController {
     }
 
     @PostMapping
-    public ResponseEntity<OrderResponseDto> createOrder(@Valid @RequestBody CreateOrderDto dto) {
-        OrderResponseDto response = orderService.createOrder(dto);
+    public ResponseEntity<OrderResponseDto> createOrder(@Valid @RequestBody CreateOrderDto dto,
+                                                        @AuthenticationPrincipal UserEntity user) {
+        OrderResponseDto response = orderService.createOrder(user.getId(), dto);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(response);
     }
@@ -53,7 +54,8 @@ public class OrderController {
     }
 
     @PatchMapping("/{id}")
-    public ResponseEntity<Void> updateOrderStatus(@PathVariable UUID id, UpdateOrderStatusDto dto) {
+    public ResponseEntity<Void> updateOrderStatus(@PathVariable UUID id,
+                                                  @Valid @RequestBody UpdateOrderStatusDto dto) {
         orderService.updateOrderStatus(id, dto);
         return ResponseEntity.noContent()
                 .build();

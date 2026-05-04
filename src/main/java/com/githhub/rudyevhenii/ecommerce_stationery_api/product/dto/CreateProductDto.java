@@ -19,9 +19,6 @@ public record CreateProductDto(
         @DecimalMin(value = "0.01", message = "Price must be greater than 0")
         BigDecimal price,
 
-        @NotBlank(message = "Brand is required")
-        @Size(max = 50, message = "Brand cannot exceed 50 characters")
-
         @Min(value = 0, message = "Stock quantity cannot be negative")
         int stockQuantity,
 
