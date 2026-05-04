@@ -23,22 +23,25 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/orders")
 @RequiredArgsConstructor
-public class OrderController {
+public class OrderController implements OrderApi {
 
     private final OrderService orderService;
 
+    @Override
     @GetMapping("/{id}")
     public ResponseEntity<OrderResponseDto> getOrderById(@PathVariable UUID id) {
         OrderResponseDto response = orderService.getOrderById(id);
         return ResponseEntity.ok(response);
     }
 
+    @Override
     @GetMapping("/my")
     public ResponseEntity<List<OrderResponseDto>> getOrdersByUserId(@AuthenticationPrincipal UserEntity user) {
         List<OrderResponseDto> response = orderService.getOrdersByUserId(user.getId());
         return ResponseEntity.ok(response);
     }
 
+    @Override
     @PostMapping
     public ResponseEntity<OrderResponseDto> createOrder(@Valid @RequestBody CreateOrderDto dto,
                                                         @AuthenticationPrincipal UserEntity user) {
@@ -47,12 +50,14 @@ public class OrderController {
                 .body(response);
     }
 
+    @Override
     @GetMapping("/all")
     public ResponseEntity<List<OrderResponseDto>> getAllOrders() {
         List<OrderResponseDto> response = orderService.getAllOrders();
         return ResponseEntity.ok(response);
     }
 
+    @Override
     @PatchMapping("/{id}")
     public ResponseEntity<Void> updateOrderStatus(@PathVariable UUID id,
                                                   @Valid @RequestBody UpdateOrderStatusDto dto) {
