@@ -7,8 +7,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.InternalAuthenticationServiceException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import java.util.HashMap;
+import java.util.Map;
 
 @RestControllerAdvice
 @RequiredArgsConstructor
@@ -30,15 +34,15 @@ public class GlobalExceptionHandler {
                 .body(buildErrorResponse(e.getMessage(), status));
     }
 
-    @ExceptionHandler(UserAlreadyExistsException.class)
-    public ResponseEntity<ErrorResponse> handleException(UserAlreadyExistsException e) {
+    @ExceptionHandler(ResourceAlreadyExistsException.class)
+    public ResponseEntity<ErrorResponse> handleException(ResourceAlreadyExistsException e) {
         HttpStatus status = HttpStatus.CONFLICT;
         return ResponseEntity.status(status)
                 .body(buildErrorResponse(e.getMessage(), status));
     }
 
-    @ExceptionHandler(UserNotFoundException.class)
-    public ResponseEntity<ErrorResponse> handleException(UserNotFoundException e) {
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleException(ResourceNotFoundException e) {
         HttpStatus status = HttpStatus.NOT_FOUND;
         return ResponseEntity.status(status)
                 .body(buildErrorResponse(e.getMessage(), status));
@@ -63,6 +67,37 @@ public class GlobalExceptionHandler {
         HttpStatus status = HttpStatus.BAD_REQUEST;
         return ResponseEntity.status(status)
                 .body(buildErrorResponse(e.getMessage(), status));
+    }
+
+    @ExceptionHandler(InsufficientStockException.class)
+    public ResponseEntity<ErrorResponse> handleException(InsufficientStockException e) {
+        HttpStatus status = HttpStatus.CONFLICT;
+        return ResponseEntity.status(status)
+                .body(buildErrorResponse(e.getMessage(), status));
+    }
+
+    @ExceptionHandler(InvalidOrderStatusTransitionException.class)
+    public ResponseEntity<ErrorResponse> handleException(InvalidOrderStatusTransitionException e) {
+        HttpStatus status = HttpStatus.CONFLICT;
+        return ResponseEntity.status(status)
+                .body(buildErrorResponse(e.getMessage(), status));
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ErrorResponse> handleException(MethodArgumentNotValidException e) {
+        Map<String, String> errorFields = new HashMap<>();
+        HttpStatus status = HttpStatus.BAD_REQUEST;
+
+        e.getBindingResult().getFieldErrors()
+                .forEach(error -> errorFields.put(error.getField(), error.getDefaultMessage()));
+
+        return ResponseEntity.status(status)
+                .body(ErrorResponse.builder()
+                        .message("Validation failed")
+                        .statusCode(status.value())
+                        .timestamp(generator.now())
+                        .errorFields(errorFields)
+                        .build());
     }
 
     private ErrorResponse buildErrorResponse(String message, HttpStatus httpStatus) {

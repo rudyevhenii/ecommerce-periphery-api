@@ -1,10 +1,9 @@
-package com.githhub.rudyevhenii.ecommerce_stationery_api.auth.controller;
+package com.githhub.rudyevhenii.ecommerce_stationery_api.auth;
 
 import com.githhub.rudyevhenii.ecommerce_stationery_api.auth.dto.LoginRequestDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.auth.dto.RefreshTokenRequestDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.auth.dto.RegisterRequestDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.auth.dto.TokenResponseDto;
-import com.githhub.rudyevhenii.ecommerce_stationery_api.auth.service.AuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
