@@ -37,7 +37,7 @@ public class AuthServiceImpl implements AuthService {
     public TokenResponseDto register(RegisterRequestDto request) {
         validateUserExists(request.email());
         RoleEntity roleEntity = roleRepository.findByName(RoleType.USER)
-                .orElseThrow(() -> new IllegalStateException("Role USER not found in database"));
+                .orElseThrow(() -> new ResourceNotFoundException("Role USER not found in database"));
 
         UserEntity savedEntity = userRepository.save(toEntity(request, roleEntity));
 
@@ -47,7 +47,7 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public TokenResponseDto login(LoginRequestDto request) {
         Authentication auth = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(
-                request.getEmail(), request.getPassword()));
+                request.email(), request.password()));
 
         UserDetails userDetails = (UserDetails) auth.getPrincipal();
 

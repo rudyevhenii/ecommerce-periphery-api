@@ -28,15 +28,21 @@ public class SecurityConfig {
         return http.csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(registry ->
-                        registry.requestMatchers("/api/auth/**").permitAll()
-                                .requestMatchers("/api/catalogs/**").hasRole("ADMIN")
-                                .requestMatchers(HttpMethod.GET, "/api/catalogs", "/api/catalogs/**").permitAll()
-                                .requestMatchers("/api/products/**").hasRole("ADMIN")
-                                .requestMatchers(HttpMethod.GET, "/api/products", "/api/products/**").permitAll()
+                        registry.requestMatchers(
+                                        "/v3/api-docs/**",
+                                        "/swagger-ui/**",
+                                        "/swagger-ui.html",
+                                        "/api/auth/**"
+                                ).permitAll()
+                                .requestMatchers(HttpMethod.GET,
+                                        "/api/catalogs", "/api/catalogs/**",
+                                        "/api/products", "/api/products/**"
+                                ).permitAll()
+                                .requestMatchers("/api/catalogs/**", "/api/products/**").hasRole("ADMIN")
                                 .requestMatchers(HttpMethod.GET, "/api/orders/all").hasRole("ADMIN")
                                 .requestMatchers(HttpMethod.PATCH, "/api/orders/**").hasRole("ADMIN")
                                 .requestMatchers(HttpMethod.POST, "/api/orders").authenticated()
-                                .requestMatchers(HttpMethod.GET, "/api/orders/**", "/api/orders").authenticated()
+                                .requestMatchers(HttpMethod.GET, "/api/orders", "/api/orders/**").authenticated()
                                 .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
