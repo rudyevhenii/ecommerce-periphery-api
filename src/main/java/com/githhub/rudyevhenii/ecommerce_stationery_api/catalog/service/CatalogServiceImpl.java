@@ -1,10 +1,10 @@
 package com.githhub.rudyevhenii.ecommerce_stationery_api.catalog.service;
 
 import com.githhub.rudyevhenii.ecommerce_stationery_api.catalog.CatalogEntity;
-import com.githhub.rudyevhenii.ecommerce_stationery_api.catalog.repository.CatalogRepository;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.catalog.dto.CatalogRequestDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.catalog.dto.CatalogResponseDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.catalog.mapper.CatalogMapper;
+import com.githhub.rudyevhenii.ecommerce_stationery_api.catalog.repository.CatalogRepository;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.exception.ResourceAlreadyExistsException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

@@ -5,11 +5,11 @@ import com.githhub.rudyevhenii.ecommerce_stationery_api.catalog.repository.Catal
 import com.githhub.rudyevhenii.ecommerce_stationery_api.exception.ResourceAlreadyExistsException;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.exception.ResourceNotFoundException;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.product.ProductEntity;
-import com.githhub.rudyevhenii.ecommerce_stationery_api.product.repository.ProductRepository;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.product.dto.CreateProductDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.product.dto.ProductDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.product.dto.UpdateProductDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.product.mapper.ProductMapper;
+import com.githhub.rudyevhenii.ecommerce_stationery_api.product.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

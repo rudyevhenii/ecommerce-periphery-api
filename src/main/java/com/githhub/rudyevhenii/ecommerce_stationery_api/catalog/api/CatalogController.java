@@ -1,8 +1,8 @@
 package com.githhub.rudyevhenii.ecommerce_stationery_api.catalog.api;
 
-import com.githhub.rudyevhenii.ecommerce_stationery_api.catalog.service.CatalogService;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.catalog.dto.CatalogRequestDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.catalog.dto.CatalogResponseDto;
+import com.githhub.rudyevhenii.ecommerce_stationery_api.catalog.service.CatalogService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

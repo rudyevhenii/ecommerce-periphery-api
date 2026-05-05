@@ -1,5 +1,8 @@
 package com.githhub.rudyevhenii.ecommerce_stationery_api.product.api;
 
+import com.githhub.rudyevhenii.ecommerce_stationery_api.product.dto.CreateProductDto;
+import com.githhub.rudyevhenii.ecommerce_stationery_api.product.dto.ProductDto;
+import com.githhub.rudyevhenii.ecommerce_stationery_api.product.dto.UpdateProductDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.product.service.ProductService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -11,10 +14,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-
-import com.githhub.rudyevhenii.ecommerce_stationery_api.product.dto.CreateProductDto;
-import com.githhub.rudyevhenii.ecommerce_stationery_api.product.dto.ProductDto;
-import com.githhub.rudyevhenii.ecommerce_stationery_api.product.dto.UpdateProductDto;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -53,7 +52,7 @@ public class ProductController implements ProductApi {
     @Override
     @PutMapping("/{id}")
     public ResponseEntity<ProductDto> updateProduct(@PathVariable UUID id,
-            @Valid @RequestBody UpdateProductDto dto) {
+                                                    @Valid @RequestBody UpdateProductDto dto) {
         ProductDto response = productService.updateProduct(id, dto);
         return ResponseEntity.ok(response);
     }
