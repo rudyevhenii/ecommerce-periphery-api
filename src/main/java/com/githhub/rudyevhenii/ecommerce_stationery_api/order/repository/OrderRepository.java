@@ -1,5 +1,6 @@
-package com.githhub.rudyevhenii.ecommerce_stationery_api.order;
+package com.githhub.rudyevhenii.ecommerce_stationery_api.order.repository;
 
+import com.githhub.rudyevhenii.ecommerce_stationery_api.order.OrderEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

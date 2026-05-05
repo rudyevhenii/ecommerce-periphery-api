@@ -1,4 +1,4 @@
-package com.githhub.rudyevhenii.ecommerce_stationery_api.product;
+package com.githhub.rudyevhenii.ecommerce_stationery_api.product.service;
 
 import com.githhub.rudyevhenii.ecommerce_stationery_api.product.dto.CreateProductDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.product.dto.ProductDto;

@@ -1,4 +1,4 @@
-package com.githhub.rudyevhenii.ecommerce_stationery_api.catalog;
+package com.githhub.rudyevhenii.ecommerce_stationery_api.catalog.service;
 
 import com.githhub.rudyevhenii.ecommerce_stationery_api.catalog.dto.CatalogRequestDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.catalog.dto.CatalogResponseDto;

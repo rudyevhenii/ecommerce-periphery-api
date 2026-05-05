@@ -1,6 +1,5 @@
-package com.githhub.rudyevhenii.ecommerce_stationery_api.auth.service.impl;
+package com.githhub.rudyevhenii.ecommerce_stationery_api.auth.service;
 
-import com.githhub.rudyevhenii.ecommerce_stationery_api.auth.service.JwtService;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.exception.InvalidJwtTokenException;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.exception.JwtTokenExpirationException;
 import io.jsonwebtoken.Claims;

@@ -1,4 +1,4 @@
-package com.githhub.rudyevhenii.ecommerce_stationery_api.user.service.impl;
+package com.githhub.rudyevhenii.ecommerce_stationery_api.user.service;
 
 import com.githhub.rudyevhenii.ecommerce_stationery_api.user.RoleType;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.user.UserEntity;
@@ -6,7 +6,6 @@ import com.githhub.rudyevhenii.ecommerce_stationery_api.user.dto.ChangePasswordR
 import com.githhub.rudyevhenii.ecommerce_stationery_api.user.dto.UpdateProfileRequestDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.user.dto.UserResponseDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.user.repository.UserRepository;
-import com.githhub.rudyevhenii.ecommerce_stationery_api.user.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

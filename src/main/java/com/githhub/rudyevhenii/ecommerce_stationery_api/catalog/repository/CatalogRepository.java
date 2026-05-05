@@ -1,5 +1,6 @@
-package com.githhub.rudyevhenii.ecommerce_stationery_api.catalog;
+package com.githhub.rudyevhenii.ecommerce_stationery_api.catalog.repository;
 
+import com.githhub.rudyevhenii.ecommerce_stationery_api.catalog.CatalogEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.UUID;

@@ -1,5 +1,6 @@
-package com.githhub.rudyevhenii.ecommerce_stationery_api.catalog;
+package com.githhub.rudyevhenii.ecommerce_stationery_api.catalog.api;
 
+import com.githhub.rudyevhenii.ecommerce_stationery_api.catalog.service.CatalogService;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.catalog.dto.CatalogRequestDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.catalog.dto.CatalogResponseDto;
 import jakarta.validation.Valid;

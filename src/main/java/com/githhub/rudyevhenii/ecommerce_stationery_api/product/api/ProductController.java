@@ -1,10 +1,6 @@
-package com.githhub.rudyevhenii.ecommerce_stationery_api.product;
+package com.githhub.rudyevhenii.ecommerce_stationery_api.product.api;
 
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.Parameter;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.responses.ApiResponses;
-import io.swagger.v3.oas.annotations.tags.Tag;
+import com.githhub.rudyevhenii.ecommerce_stationery_api.product.service.ProductService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

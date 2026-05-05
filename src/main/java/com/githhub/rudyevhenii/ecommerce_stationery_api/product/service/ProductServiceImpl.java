@@ -1,9 +1,11 @@
-package com.githhub.rudyevhenii.ecommerce_stationery_api.product;
+package com.githhub.rudyevhenii.ecommerce_stationery_api.product.service;
 
 import com.githhub.rudyevhenii.ecommerce_stationery_api.catalog.CatalogEntity;
-import com.githhub.rudyevhenii.ecommerce_stationery_api.catalog.CatalogRepository;
+import com.githhub.rudyevhenii.ecommerce_stationery_api.catalog.repository.CatalogRepository;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.exception.ResourceAlreadyExistsException;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.exception.ResourceNotFoundException;
+import com.githhub.rudyevhenii.ecommerce_stationery_api.product.ProductEntity;
+import com.githhub.rudyevhenii.ecommerce_stationery_api.product.repository.ProductRepository;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.product.dto.CreateProductDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.product.dto.ProductDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.product.dto.UpdateProductDto;

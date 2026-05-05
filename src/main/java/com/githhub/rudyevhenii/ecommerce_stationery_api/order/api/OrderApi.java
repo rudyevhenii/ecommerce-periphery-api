@@ -1,4 +1,4 @@
-package com.githhub.rudyevhenii.ecommerce_stationery_api.order;
+package com.githhub.rudyevhenii.ecommerce_stationery_api.order.api;
 
 import com.githhub.rudyevhenii.ecommerce_stationery_api.exception.dto.ErrorResponse;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.order.dto.CreateOrderDto;

@@ -1,10 +1,9 @@
-package com.githhub.rudyevhenii.ecommerce_stationery_api.auth;
+package com.githhub.rudyevhenii.ecommerce_stationery_api.auth.service;
 
 import com.githhub.rudyevhenii.ecommerce_stationery_api.auth.dto.LoginRequestDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.auth.dto.RefreshTokenRequestDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.auth.dto.RegisterRequestDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.auth.dto.TokenResponseDto;
-import com.githhub.rudyevhenii.ecommerce_stationery_api.auth.service.JwtService;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.exception.JwtTokenExpirationException;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.exception.ResourceAlreadyExistsException;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.exception.ResourceNotFoundException;

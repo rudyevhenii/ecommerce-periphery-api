@@ -1,15 +1,19 @@
-package com.githhub.rudyevhenii.ecommerce_stationery_api.order;
+package com.githhub.rudyevhenii.ecommerce_stationery_api.order.service;
 
 import com.githhub.rudyevhenii.ecommerce_stationery_api.exception.InsufficientStockException;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.exception.InvalidOrderStatusTransitionException;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.exception.ResourceNotFoundException;
+import com.githhub.rudyevhenii.ecommerce_stationery_api.order.DeliveryStatus;
+import com.githhub.rudyevhenii.ecommerce_stationery_api.order.OrderEntity;
+import com.githhub.rudyevhenii.ecommerce_stationery_api.order.OrderItemEntity;
+import com.githhub.rudyevhenii.ecommerce_stationery_api.order.repository.OrderRepository;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.order.dto.CreateOrderDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.order.dto.CreateOrderItemDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.order.dto.OrderResponseDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.order.dto.UpdateOrderStatusDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.order.mapper.OrderMapper;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.product.ProductEntity;
-import com.githhub.rudyevhenii.ecommerce_stationery_api.product.ProductRepository;
+import com.githhub.rudyevhenii.ecommerce_stationery_api.product.repository.ProductRepository;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.user.UserEntity;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;

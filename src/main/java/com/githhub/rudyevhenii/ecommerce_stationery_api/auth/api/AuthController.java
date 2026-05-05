@@ -1,5 +1,6 @@
-package com.githhub.rudyevhenii.ecommerce_stationery_api.auth;
+package com.githhub.rudyevhenii.ecommerce_stationery_api.auth.api;
 
+import com.githhub.rudyevhenii.ecommerce_stationery_api.auth.service.AuthService;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.auth.dto.LoginRequestDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.auth.dto.RefreshTokenRequestDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.auth.dto.RegisterRequestDto;
