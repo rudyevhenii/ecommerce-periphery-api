@@ -35,6 +35,8 @@ public interface CatalogApi {
     @Operation(summary = "Get catalog by ID", description = "Retrieves a specific catalog by its ID")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "OK - Catalogs retrieved successfully by ID"),
+            @ApiResponse(responseCode = "400", description = "Bad Request - Invalid input",
+                    content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
             @ApiResponse(responseCode = "401", description = "Unauthorized - JWT token missing or invalid",
                     content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
             @ApiResponse(responseCode = "403", description = "Forbidden - insufficient permissions",
@@ -74,6 +76,8 @@ public interface CatalogApi {
     @Operation(summary = "Delete catalog", description = "Deletes an existing catalog")
     @ApiResponses({
             @ApiResponse(responseCode = "204", description = "No content - Deleted a catalog successfully"),
+            @ApiResponse(responseCode = "400", description = "Bad Request - Invalid input",
+                    content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
             @ApiResponse(responseCode = "401", description = "Unauthorized",
                     content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
             @ApiResponse(responseCode = "403", description = "Forbidden - Admin access required",
