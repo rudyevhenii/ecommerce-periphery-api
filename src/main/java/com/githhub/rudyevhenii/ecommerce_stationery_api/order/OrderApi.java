@@ -33,7 +33,8 @@ public interface OrderApi {
                     content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
             @ApiResponse(responseCode = "403", description = "Forbidden - Insufficient permissions",
                     content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
-            @ApiResponse(responseCode = "404", description = "Order not found with the given ID")
+            @ApiResponse(responseCode = "404", description = "Order not found with the given ID",
+                    content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
     })
     ResponseEntity<OrderResponseDto> getOrderById(@PathVariable UUID id);
 
