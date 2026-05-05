@@ -48,7 +48,13 @@ public class OrderEntity {
     @Column(nullable = false)
     private Instant orderDate;
 
-    @Column(nullable = false)
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal subtotal;
+
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal totalDiscount;
+
+    @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal totalAmount;
 
     @Enumerated(EnumType.STRING)
@@ -68,8 +74,12 @@ public class OrderEntity {
     private UserEntity user;
 
     @Builder.Default
-    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<OrderItemEntity> orderItems = new ArrayList<>();
+
+    @Builder.Default
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<OrderDiscountEntity> orderDiscounts = new ArrayList<>();
 
     public void addOrderItem(OrderItemEntity orderItem) {
         orderItems.add(orderItem);

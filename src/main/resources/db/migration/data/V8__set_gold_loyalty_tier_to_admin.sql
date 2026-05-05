@@ -1,5 +1,11 @@
-UPDATE users u
-JOIN user_roles ur ON u.id = ur.user_id
-JOIN roles r ON ur.role_id = r.id
-SET u.loyalty_tier = 'GOLD'
-WHERE r.name = 'ADMIN';
+UPDATE users
+SET loyalty_tier = 'GOLD'
+WHERE id IN (
+    SELECT user_id
+    FROM user_roles
+    WHERE role_id IN (
+        SELECT id
+        FROM roles
+        WHERE name = 'ADMIN'
+    )
+);
