@@ -6,17 +6,19 @@ import com.githhub.rudyevhenii.ecommerce_stationery_api.exception.ResourceNotFou
 import com.githhub.rudyevhenii.ecommerce_stationery_api.order.DeliveryStatus;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.order.OrderEntity;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.order.OrderItemEntity;
-import com.githhub.rudyevhenii.ecommerce_stationery_api.order.repository.OrderRepository;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.order.dto.CreateOrderDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.order.dto.CreateOrderItemDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.order.dto.OrderResponseDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.order.dto.UpdateOrderStatusDto;
+import com.githhub.rudyevhenii.ecommerce_stationery_api.order.event.OrderDeliveredEvent;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.order.mapper.OrderMapper;
+import com.githhub.rudyevhenii.ecommerce_stationery_api.order.repository.OrderRepository;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.product.ProductEntity;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.product.repository.ProductRepository;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.user.UserEntity;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -34,6 +36,7 @@ public class OrderServiceImpl implements OrderService {
     private final ProductRepository productRepository;
     private final UserRepository userRepository;
     private final OrderMapper orderMapper;
+    private final ApplicationEventPublisher publisher;
 
     @Override
     @Transactional
@@ -95,6 +98,10 @@ public class OrderServiceImpl implements OrderService {
 
         validateOrderDeliveryStatus(order.getDeliveryStatus(), dto.deliveryStatus());
         order.setDeliveryStatus(dto.deliveryStatus());
+
+        if (dto.deliveryStatus().equals(DeliveryStatus.DELIVERED)) {
+            publisher.publishEvent(new OrderDeliveredEvent(order.getUser().getId()));
+        }
     }
 
     private void validateOrderDeliveryStatus(DeliveryStatus currentStatus, DeliveryStatus newStatus) {

@@ -2,6 +2,8 @@ package com.githhub.rudyevhenii.ecommerce_stationery_api.user;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -53,6 +55,11 @@ public class UserEntity implements UserDetails {
 
     @Column(nullable = false)
     private String lastName;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    @Builder.Default
+    private LoyaltyTier loyaltyTier = LoyaltyTier.STANDARD;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false)

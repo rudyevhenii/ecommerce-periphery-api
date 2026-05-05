@@ -6,6 +6,7 @@ import com.githhub.rudyevhenii.ecommerce_stationery_api.user.dto.ChangePasswordR
 import com.githhub.rudyevhenii.ecommerce_stationery_api.user.dto.UpdateProfileRequestDto;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.user.dto.UserResponseDto;
 
+import java.math.BigDecimal;
 import java.util.UUID;
 
 public interface UserService {
@@ -19,4 +20,6 @@ public interface UserService {
     void assignRole(UUID userId, RoleType roleType);
 
     UserEntity getEntityByEmail(String email);
+
+    void updateLoyaltyTier(UUID userId, BigDecimal totalSpend);
 }
