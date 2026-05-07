@@ -15,8 +15,7 @@ import java.util.Optional;
 @Order(2)
 public class LoyaltyDiscountStrategy implements DiscountStrategy {
 
-    private static final String DISCOUNT_NAME = "Loyalty tier: %s, discount: -%s%%";
-    private static final BigDecimal PERCENTAGE_MULTIPLIER = new BigDecimal("100");
+    private static final String DISCOUNT_NAME = "Loyalty Tier: %s (-%s%%)";
 
     @Override
     public Optional<OrderDiscountEntity> applyDiscount(OrderEntity order, UserEntity user) {
