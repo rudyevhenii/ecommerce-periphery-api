@@ -310,6 +310,233 @@
       ]
     },
     {
+      "name": "Promotion",
+      "item": [
+        {
+          "name": "Create Promotion",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Black Friday Sale\",\n    \"type\": \"CATEGORY_BASED\",\n    \"discountPercentage\": 15.00,\n    \"startDate\": \"2026-11-20T00:00:00Z\",\n    \"endDate\": \"2026-11-27T23:59:59Z\",\n    \"catalogId\": \"{{catalog_id}}\",\n    \"isActive\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/promotions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "promotions"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Promotion By Id",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/promotions/{{promotion_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "promotions",
+                "{{promotion_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Promotions",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/promotions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "promotions"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Active Promotions",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/promotions/active",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "promotions",
+                "active"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Promotion",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Black Friday Sale Extended\",\n    \"discountPercentage\": 20.00,\n    \"endDate\": \"2026-11-30T23:59:59Z\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/promotions/{{promotion_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "promotions",
+                "{{promotion_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Change Promotion Status",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"isActive\": false\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/promotions/{{promotion_id}}/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "promotions",
+                "{{promotion_id}}",
+                "status"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Promotion",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/promotions/{{promotion_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "promotions",
+                "{{promotion_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
       "name": "Product",
       "item": [
         {

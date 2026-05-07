@@ -83,6 +83,13 @@ public class GlobalExceptionHandler {
                 .body(buildErrorResponse(e.getMessage(), status));
     }
 
+    @ExceptionHandler(InvalidPromotionConfigurationException.class)
+    public ResponseEntity<ErrorResponse> handleException(InvalidPromotionConfigurationException e) {
+        HttpStatus status = HttpStatus.BAD_REQUEST;
+        return ResponseEntity.status(status)
+                .body(buildErrorResponse(e.getMessage(), status));
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> handleException(MethodArgumentNotValidException e) {
         Map<String, String> errorFields = new HashMap<>();
