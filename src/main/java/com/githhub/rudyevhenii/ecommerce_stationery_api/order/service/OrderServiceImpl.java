@@ -36,35 +36,28 @@ public class OrderServiceImpl implements OrderService {
     private final ProductRepository productRepository;
     private final UserRepository userRepository;
     private final OrderMapper orderMapper;
+    private final PricingService pricingService;
     private final ApplicationEventPublisher publisher;
 
     @Override
     @Transactional
     public OrderResponseDto createOrder(UUID userId, CreateOrderDto dto) {
-        UserEntity user = userRepository.findById(userId)
-                .orElseThrow(() -> new ResourceNotFoundException("User not found with id: %s"
-                        .formatted(userId)));
-
+        UserEntity user = findUserById(userId);
+        BigDecimal subtotal = BigDecimal.ZERO;
         List<OrderItemEntity> items = new ArrayList<>();
-        BigDecimal totalAmount = BigDecimal.ZERO;
 
-        for (CreateOrderItemDto itemDto : dto.items()) {
-            ProductEntity product = productRepository.findById(itemDto.productId())
-                    .orElseThrow(() -> new ResourceNotFoundException("Product not found with id: %s"
-                            .formatted(itemDto.productId())));
+        for (CreateOrderItemDto orderItem : dto.items()) {
+            ProductEntity product = reserveProductStock(orderItem);
 
-            if (product.getStockQuantity() < itemDto.quantity()) {
-                throw new InsufficientStockException("Insufficient stock for product: " + product.getName());
-            }
-            product.setStockQuantity(product.getStockQuantity() - itemDto.quantity());
+            BigDecimal subtotalOrderItem = calculateOrderTotalAmount(orderItem, product.getPrice());
+            subtotal = subtotal.add(subtotalOrderItem);
 
-            BigDecimal subTotal = product.getPrice().multiply(BigDecimal.valueOf(itemDto.quantity()));
-            totalAmount = totalAmount.add(subTotal);
-
-            items.add(createOrderItem(itemDto, product));
+            items.add(createOrderItem(orderItem, product));
         }
-        OrderEntity order = createOrder(dto, totalAmount, user);
+        OrderEntity order = createOrder(dto, subtotal, user);
         items.forEach(order::addOrderItem);
+
+        pricingService.calculateAndApplyDiscounts(order, user);
 
         return orderMapper.toDto(orderRepository.save(order));
     }
@@ -80,7 +73,7 @@ public class OrderServiceImpl implements OrderService {
     @Override
     @Transactional(readOnly = true)
     public OrderResponseDto getOrderById(UUID id) {
-        OrderEntity order = findById(id);
+        OrderEntity order = findOrderById(id);
         return orderMapper.toDto(order);
     }
 
@@ -94,7 +87,7 @@ public class OrderServiceImpl implements OrderService {
     @Override
     @Transactional
     public void updateOrderStatus(UUID id, UpdateOrderStatusDto dto) {
-        OrderEntity order = findById(id);
+        OrderEntity order = findOrderById(id);
 
         validateOrderDeliveryStatus(order.getDeliveryStatus(), dto.deliveryStatus());
         order.setDeliveryStatus(dto.deliveryStatus());
@@ -102,6 +95,33 @@ public class OrderServiceImpl implements OrderService {
         if (dto.deliveryStatus().equals(DeliveryStatus.DELIVERED)) {
             publisher.publishEvent(new OrderDeliveredEvent(order.getUser().getId()));
         }
+    }
+
+    private BigDecimal calculateOrderTotalAmount(CreateOrderItemDto orderItem, BigDecimal productPrice) {
+        return productPrice.multiply(BigDecimal.valueOf(orderItem.quantity()));
+    }
+
+    private ProductEntity reserveProductStock(CreateOrderItemDto orderItem) {
+        ProductEntity product = findProductById(orderItem.productId());
+
+        if (product.getStockQuantity() < orderItem.quantity()) {
+            throw new InsufficientStockException("Insufficient stock for product: %s"
+                    .formatted(product.getName()));
+        }
+        product.setStockQuantity(product.getStockQuantity() - orderItem.quantity());
+        return product;
+    }
+
+    private ProductEntity findProductById(UUID productId) {
+        return productRepository.findById(productId)
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found with id: %s"
+                        .formatted(productId)));
+    }
+
+    private UserEntity findUserById(UUID userId) {
+        return userRepository.findById(userId)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id: %s"
+                        .formatted(userId)));
     }
 
     private void validateOrderDeliveryStatus(DeliveryStatus currentStatus, DeliveryStatus newStatus) {
@@ -112,22 +132,21 @@ public class OrderServiceImpl implements OrderService {
         }
     }
 
-    private OrderEntity findById(UUID id) {
+    private OrderEntity findOrderById(UUID id) {
         return orderRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Order not found with id: " + id));
     }
 
-    private static OrderEntity createOrder(CreateOrderDto dto, BigDecimal totalAmount, UserEntity user) {
+    private OrderEntity createOrder(CreateOrderDto dto, BigDecimal subtotal, UserEntity user) {
         return OrderEntity.builder()
                 .shippingAddress(dto.shippingAddress())
-                .totalAmount(totalAmount)
-                .deliveryStatus(DeliveryStatus.PENDING)
+                .subtotal(subtotal)
                 .orderDate(Instant.now())
                 .user(user)
                 .build();
     }
 
-    private static OrderItemEntity createOrderItem(CreateOrderItemDto itemDto, ProductEntity product) {
+    private OrderItemEntity createOrderItem(CreateOrderItemDto itemDto, ProductEntity product) {
         return OrderItemEntity.builder()
                 .quantity(itemDto.quantity())
                 .priceAtPurchase(product.getPrice())

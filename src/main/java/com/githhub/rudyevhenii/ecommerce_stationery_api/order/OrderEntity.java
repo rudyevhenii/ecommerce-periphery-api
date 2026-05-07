@@ -57,9 +57,10 @@ public class OrderEntity {
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal totalAmount;
 
+    @Builder.Default
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private DeliveryStatus deliveryStatus;
+    private DeliveryStatus deliveryStatus = DeliveryStatus.PENDING;
 
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
@@ -84,5 +85,10 @@ public class OrderEntity {
     public void addOrderItem(OrderItemEntity orderItem) {
         orderItems.add(orderItem);
         orderItem.setOrder(this);
+    }
+
+    public void addAppliedDiscount(OrderDiscountEntity discount) {
+        orderDiscounts.add(discount);
+        discount.setOrder(this);
     }
 }

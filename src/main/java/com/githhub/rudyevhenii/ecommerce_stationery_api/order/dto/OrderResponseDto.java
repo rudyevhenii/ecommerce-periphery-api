@@ -13,9 +13,11 @@ public record OrderResponseDto(
         String firstName,
         String lastName,
         Instant orderDate,
+        BigDecimal subtotal,
+        BigDecimal totalDiscount,
         BigDecimal totalAmount,
         DeliveryStatus deliveryStatus,
         String shippingAddress,
-        List<OrderItemResponseDto> items
-) {
+        List<OrderItemResponseDto> orderItems,
+        List<OrderDiscountResponseDto> orderDiscounts) {
 }

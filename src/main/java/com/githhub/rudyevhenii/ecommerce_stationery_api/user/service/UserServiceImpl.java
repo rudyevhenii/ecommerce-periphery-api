@@ -10,6 +10,7 @@ import com.githhub.rudyevhenii.ecommerce_stationery_api.user.dto.UserResponseDto
 import com.githhub.rudyevhenii.ecommerce_stationery_api.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
@@ -47,7 +48,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    @Transactional
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void updateLoyaltyTier(UUID userId, BigDecimal totalSpend) {
         UserEntity userEntity = userRepository.findById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with id: %s"

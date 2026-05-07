@@ -16,11 +16,6 @@ public enum LoyaltyTier {
     private final BigDecimal discountMultiplier;
     private final BigDecimal minTotalSpend;
 
-    public BigDecimal calculateDiscount(BigDecimal originalPrice) {
-        BigDecimal discount = originalPrice.multiply(getDiscountMultiplier());
-        return originalPrice.subtract(discount);
-    }
-
     public static LoyaltyTier determineLoyaltyTier(BigDecimal totalSpend) {
         if (totalSpend.compareTo(GOLD.getMinTotalSpend()) >= 0) return GOLD;
         if (totalSpend.compareTo(SILVER.getMinTotalSpend()) >= 0) return SILVER;
