@@ -1,4 +1,4 @@
-package com.github.rudyevhenii.ecommerce_stationery_api.order.strategy;
+package com.github.rudyevhenii.ecommerce_stationery_api.order.service.strategy;
 
 import com.github.rudyevhenii.ecommerce_stationery_api.common.GeneratorUtils;
 import com.github.rudyevhenii.ecommerce_stationery_api.order.DiscountType;

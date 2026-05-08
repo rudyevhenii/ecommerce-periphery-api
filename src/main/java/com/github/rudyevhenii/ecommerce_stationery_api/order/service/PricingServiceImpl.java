@@ -1,7 +1,7 @@
 package com.github.rudyevhenii.ecommerce_stationery_api.order.service;
 
 import com.github.rudyevhenii.ecommerce_stationery_api.order.OrderEntity;
-import com.github.rudyevhenii.ecommerce_stationery_api.order.strategy.DiscountStrategy;
+import com.github.rudyevhenii.ecommerce_stationery_api.order.service.strategy.DiscountStrategy;
 import com.github.rudyevhenii.ecommerce_stationery_api.user.UserEntity;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -27,6 +27,10 @@ public class PricingServiceImpl implements PricingService {
                         order.setTotalDiscount(order.getTotalDiscount().add(orderDiscount.getAmountSaved()));
                         order.setTotalAmount(order.getTotalAmount().subtract(orderDiscount.getAmountSaved()));
                     });
+        }
+
+        if (order.getTotalAmount().compareTo(BigDecimal.ZERO) < 0) {
+            order.setTotalAmount(BigDecimal.ZERO);
         }
     }
 }

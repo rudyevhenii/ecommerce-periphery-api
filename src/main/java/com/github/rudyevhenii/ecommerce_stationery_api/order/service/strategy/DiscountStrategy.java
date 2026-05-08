@@ -1,4 +1,4 @@
-package com.github.rudyevhenii.ecommerce_stationery_api.order.strategy;
+package com.github.rudyevhenii.ecommerce_stationery_api.order.service.strategy;
 
 import com.github.rudyevhenii.ecommerce_stationery_api.order.OrderDiscountEntity;
 import com.github.rudyevhenii.ecommerce_stationery_api.order.OrderEntity;

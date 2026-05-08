@@ -22,7 +22,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
-import org.mockito.Answers;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
 import org.mockito.InjectMocks;
@@ -73,15 +72,15 @@ public class OrderServiceImplTest {
     @Test
     void whenCreateOrder_givenValidData_thenOrderSavedAndPricingApplied() {
         UserEntity user = TestResources.buildUserEntity();
-        ProductEntity product = TestResources.buildProductEntity(50); 
-        CreateOrderDto requestDto = TestResources.buildCreateOrderDto(5); 
+        ProductEntity product = TestResources.buildProductEntity(50);
+        CreateOrderDto requestDto = TestResources.buildCreateOrderDto(5);
 
         when(userRepository.findById(TestResources.USER_ID)).thenReturn(Optional.of(user));
         when(productRepository.findById(TestResources.PRODUCT_ID)).thenReturn(Optional.of(product));
 
         when(orderRepository.save(any(OrderEntity.class))).thenAnswer(invocation -> {
             OrderEntity savedOrder = invocation.getArgument(0);
-            savedOrder.setId(TestResources.ORDER_ID); 
+            savedOrder.setId(TestResources.ORDER_ID);
             return savedOrder;
         });
 
@@ -95,7 +94,7 @@ public class OrderServiceImplTest {
         OrderEntity capturedOrder = orderCaptor.getValue();
 
         assertThat(capturedOrder.getUser().getId()).isEqualTo(TestResources.USER_ID);
-        assertThat(capturedOrder.getSubtotal()).isEqualByComparingTo(new BigDecimal("50.00")); 
+        assertThat(capturedOrder.getSubtotal()).isEqualByComparingTo(new BigDecimal("50.00"));
         assertThat(capturedOrder.getOrderItems()).hasSize(1);
 
         assertThat(response).isNotNull();
@@ -105,8 +104,8 @@ public class OrderServiceImplTest {
     @Test
     void whenCreateOrder_givenInsufficientStock_thenThrowExceptionAndAbort() {
         UserEntity user = TestResources.buildUserEntity();
-        ProductEntity product = TestResources.buildProductEntity(2); 
-        CreateOrderDto requestDto = TestResources.buildCreateOrderDto(5); 
+        ProductEntity product = TestResources.buildProductEntity(2);
+        CreateOrderDto requestDto = TestResources.buildCreateOrderDto(5);
 
         when(userRepository.findById(TestResources.USER_ID)).thenReturn(Optional.of(user));
         when(productRepository.findById(TestResources.PRODUCT_ID)).thenReturn(Optional.of(product));
