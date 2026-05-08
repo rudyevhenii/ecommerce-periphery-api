@@ -2,6 +2,7 @@ package com.githhub.rudyevhenii.ecommerce_stationery_api.promotion.service;
 
 import com.githhub.rudyevhenii.ecommerce_stationery_api.catalog.CatalogEntity;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.catalog.repository.CatalogRepository;
+import com.githhub.rudyevhenii.ecommerce_stationery_api.common.GeneratorUtils;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.exception.InvalidPromotionConfigurationException;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.exception.ResourceAlreadyExistsException;
 import com.githhub.rudyevhenii.ecommerce_stationery_api.exception.ResourceNotFoundException;
@@ -17,7 +18,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
@@ -28,12 +28,13 @@ public class PromotionServiceImpl implements PromotionService {
     private final PromotionRepository promotionRepository;
     private final PromotionMapper promotionMapper;
     private final CatalogRepository catalogRepository;
+    private final GeneratorUtils generator;
 
     @Override
     @Transactional
     public PromotionResponseDto createPromotion(CreatePromotionRequestDto dto) {
-        validatePromotionDoesNotExist(dto.name());
         checkRequestValid(dto);
+        validatePromotionDoesNotExist(dto.name());
 
         PromotionEntity entity = promotionMapper.toEntity(dto);
 
@@ -62,7 +63,7 @@ public class PromotionServiceImpl implements PromotionService {
     @Override
     @Transactional(readOnly = true)
     public List<PromotionResponseDto> getActivePromotions() {
-        return promotionRepository.findActivePromotions(Instant.now()).stream()
+        return promotionRepository.findActivePromotions(generator.now()).stream()
                 .map(promotionMapper::toDto)
                 .toList();
     }
@@ -99,8 +100,14 @@ public class PromotionServiceImpl implements PromotionService {
 
     private void checkRequestValid(CreatePromotionRequestDto dto) {
         if (dto.catalogId() == null && dto.type().equals(PromotionType.CATEGORY_BASED)) {
-            throw new InvalidPromotionConfigurationException("For a category-based promotion, " +
-                    "you must specify the catalog ID");
+            throw new InvalidPromotionConfigurationException(
+                    "For a category-based promotion, you must specify the catalog ID"
+            );
+        }
+        if (dto.catalogId() != null && dto.type().equals(PromotionType.TIME_BASED)) {
+            throw new InvalidPromotionConfigurationException(
+                    "For a time-based promotion, the catalog ID must be null."
+            );
         }
     }
 

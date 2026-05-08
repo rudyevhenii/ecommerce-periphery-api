@@ -56,7 +56,7 @@ public class PromotionEntity {
 
     @Builder.Default
     @Column(nullable = false)
-    private Boolean isActive = true;
+    private Boolean isActive = false;
 
     @CreationTimestamp
     @Column(nullable = false, updatable = false)

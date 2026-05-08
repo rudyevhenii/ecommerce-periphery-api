@@ -9,39 +9,41 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
-import java.util.Optional;
+import java.util.Collections;
+import java.util.List;
 
 @Component
-@Order(2)
+@Order(3)
 public class LoyaltyDiscountStrategy implements DiscountStrategy {
 
     private static final String DISCOUNT_NAME = "Loyalty Tier: %s (-%s%%)";
 
     @Override
-    public Optional<OrderDiscountEntity> applyDiscount(OrderEntity order, UserEntity user) {
+    public List<OrderDiscountEntity> applyDiscount(OrderEntity order, UserEntity user) {
         LoyaltyTier loyaltyTier = user.getLoyaltyTier();
 
-        if (loyaltyTier == LoyaltyTier.STANDARD) {
-            return Optional.empty();
+        if (loyaltyTier.equals(LoyaltyTier.STANDARD)) {
+            return Collections.emptyList();
         }
 
         BigDecimal currentTotal = order.getTotalAmount();
-        BigDecimal discountAmount = currentTotal.multiply(loyaltyTier.getDiscountMultiplier());
+        BigDecimal percentage = toMultiplier(loyaltyTier.getDiscountMultiplier());
+        BigDecimal discountAmount = calculateDiscount(currentTotal, percentage);
 
         OrderDiscountEntity discountEntity = buildDiscountEntity(order, loyaltyTier, discountAmount);
 
-        return Optional.of(discountEntity);
+        return List.of(discountEntity);
     }
 
     private OrderDiscountEntity buildDiscountEntity(OrderEntity order, LoyaltyTier loyaltyTier,
                                                     BigDecimal discountAmount) {
-        BigDecimal displayPercentage = loyaltyTier.getDiscountMultiplier().multiply(PERCENTAGE_MULTIPLIER);
+        BigDecimal percentage = loyaltyTier.getDiscountMultiplier();
 
         return OrderDiscountEntity.builder()
                 .discountName(String.format(DISCOUNT_NAME, loyaltyTier.name(),
-                        displayPercentage.stripTrailingZeros().toPlainString()))
+                        percentage.stripTrailingZeros().toPlainString()))
                 .type(DiscountType.LOYALTY)
-                .discountPercentage(displayPercentage)
+                .discountPercentage(percentage)
                 .amountSaved(discountAmount)
                 .order(order)
                 .build();

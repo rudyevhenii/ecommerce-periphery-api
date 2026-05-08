@@ -41,7 +41,7 @@ public class OrderDiscountEntity {
     @Column(nullable = false)
     private DiscountType type;
 
-    @Column(precision = 5, scale = 4)
+    @Column(precision = 5, scale = 2)
     private BigDecimal discountPercentage;
 
     @Column(precision = 10, scale = 2, nullable = false)

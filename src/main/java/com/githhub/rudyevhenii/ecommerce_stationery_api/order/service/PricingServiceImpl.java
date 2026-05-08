@@ -21,15 +21,12 @@ public class PricingServiceImpl implements PricingService {
         order.setTotalDiscount(BigDecimal.ZERO);
 
         for (DiscountStrategy strategy : discountStrategies) {
-            strategy.applyDiscount(order, user).ifPresent(discount -> {
-                order.addAppliedDiscount(discount);
-                order.setTotalDiscount(order.getTotalDiscount().add(discount.getAmountSaved()));
-                order.setTotalAmount(order.getTotalAmount().subtract(discount.getAmountSaved()));
-            });
-        }
-
-        if (order.getTotalAmount().compareTo(BigDecimal.ZERO) < 0) {
-            order.setTotalAmount(BigDecimal.ZERO);
+            strategy.applyDiscount(order, user).forEach(
+                    orderDiscount -> {
+                        order.addAppliedDiscount(orderDiscount);
+                        order.setTotalDiscount(order.getTotalDiscount().add(orderDiscount.getAmountSaved()));
+                        order.setTotalAmount(order.getTotalAmount().subtract(orderDiscount.getAmountSaved()));
+                    });
         }
     }
 }

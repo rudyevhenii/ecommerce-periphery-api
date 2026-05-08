@@ -9,9 +9,9 @@ import java.math.BigDecimal;
 @RequiredArgsConstructor
 public enum LoyaltyTier {
     STANDARD(BigDecimal.ZERO, BigDecimal.ZERO),
-    BRONZE(new BigDecimal("0.05"), new BigDecimal("200")),
-    SILVER(new BigDecimal("0.10"), new BigDecimal("500")),
-    GOLD(new BigDecimal("0.15"), new BigDecimal("1000"));
+    BRONZE(new BigDecimal("5.00"), new BigDecimal("200")),
+    SILVER(new BigDecimal("10.00"), new BigDecimal("500")),
+    GOLD(new BigDecimal("15.00"), new BigDecimal("1000"));
 
     private final BigDecimal discountMultiplier;
     private final BigDecimal minTotalSpend;
