@@ -89,10 +89,10 @@ public class OrderServiceImpl implements OrderService {
     public void updateOrderStatus(UUID id, UpdateOrderStatusDto dto) {
         OrderEntity order = findOrderById(id);
 
-        validateOrderDeliveryStatus(order.getDeliveryStatus(), dto.deliveryStatus());
-        order.setDeliveryStatus(dto.deliveryStatus());
+        validateOrderDeliveryStatus(order.getDeliveryStatus(), dto.getDeliveryStatus());
+        order.setDeliveryStatus(dto.getDeliveryStatus());
 
-        if (dto.deliveryStatus().equals(DeliveryStatus.DELIVERED)) {
+        if (dto.getDeliveryStatus().equals(DeliveryStatus.DELIVERED)) {
             publisher.publishEvent(new OrderDeliveredEvent(order.getUser().getId()));
         }
     }
