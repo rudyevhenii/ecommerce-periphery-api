@@ -1,4 +1,4 @@
-package com.github.rudyevhenii.ecommerce_stationery_api.auth.config;
+package com.github.rudyevhenii.ecommerce_stationery_api.config;
 
 import com.github.rudyevhenii.ecommerce_stationery_api.auth.filter.JwtAuthFilter;
 import lombok.RequiredArgsConstructor;
@@ -45,6 +45,7 @@ public class SecurityConfig {
                                 .requestMatchers(HttpMethod.GET, "/api/orders", "/api/orders/**").authenticated()
                                 .requestMatchers(HttpMethod.GET, "/api/promotions/active").permitAll()
                                 .requestMatchers("/api/promotions/**").hasRole("ADMIN")
+                                .requestMatchers("/api/users/**").authenticated()
                                 .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
