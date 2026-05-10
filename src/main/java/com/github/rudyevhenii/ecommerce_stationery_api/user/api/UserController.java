@@ -9,6 +9,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,6 +21,13 @@ import org.springframework.web.bind.annotation.RestController;
 public class UserController implements UserApi {
 
     private final UserService userService;
+
+    @Override
+    @GetMapping
+    public ResponseEntity<UserResponseDto> viewProfile(@AuthenticationPrincipal UserEntity user) {
+        UserResponseDto response = userService.viewProfile(user.getId());
+        return ResponseEntity.ok(response);
+    }
 
     @Override
     @PatchMapping("/me")

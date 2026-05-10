@@ -29,6 +29,11 @@ public class UserServiceImpl implements UserService {
     private final PasswordEncoder passwordEncoder;
 
     @Override
+    public UserResponseDto viewProfile(UUID userId) {
+        return userMapper.toDto(findUserById(userId));
+    }
+
+    @Override
     @Transactional
     public UserResponseDto updateProfile(UUID userId, UpdateUserRequestDto dto) {
         UserEntity user = findUserById(userId);

@@ -9,6 +9,8 @@ import java.util.UUID;
 
 public interface UserService {
 
+    UserResponseDto viewProfile(UUID userId);
+
     UserResponseDto updateProfile(UUID userId, UpdateUserRequestDto dto);
 
     void changePassword(UUID userId, ChangePasswordRequestDto dto);
