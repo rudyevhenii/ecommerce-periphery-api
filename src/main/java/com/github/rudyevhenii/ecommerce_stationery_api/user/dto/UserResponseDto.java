@@ -1,5 +1,8 @@
 package com.github.rudyevhenii.ecommerce_stationery_api.user.dto;
 
+import com.github.rudyevhenii.ecommerce_stationery_api.user.LoyaltyTier;
+
+import java.util.List;
 import java.util.UUID;
 
 public record UserResponseDto(
@@ -7,6 +10,7 @@ public record UserResponseDto(
         String email,
         String firstName,
         String lastName,
-        String role
+        List<String> roles,
+        LoyaltyTier loyaltyTier
 ) {
 }

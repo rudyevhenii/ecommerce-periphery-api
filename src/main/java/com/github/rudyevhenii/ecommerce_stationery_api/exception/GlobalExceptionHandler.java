@@ -90,6 +90,27 @@ public class GlobalExceptionHandler {
                 .body(buildErrorResponse(e.getMessage(), status));
     }
 
+    @ExceptionHandler(InvalidPasswordException.class)
+    public ResponseEntity<ErrorResponse> handleException(InvalidPasswordException e) {
+        HttpStatus status = HttpStatus.BAD_REQUEST;
+        return ResponseEntity.status(status)
+                .body(buildErrorResponse(e.getMessage(), status));
+    }
+
+    @ExceptionHandler(PasswordConfirmationException.class)
+    public ResponseEntity<ErrorResponse> handleException(PasswordConfirmationException e) {
+        HttpStatus status = HttpStatus.BAD_REQUEST;
+        return ResponseEntity.status(status)
+                .body(buildErrorResponse(e.getMessage(), status));
+    }
+
+    @ExceptionHandler(NewPasswordSameAsOldException.class)
+    public ResponseEntity<ErrorResponse> handleException(NewPasswordSameAsOldException e) {
+        HttpStatus status = HttpStatus.BAD_REQUEST;
+        return ResponseEntity.status(status)
+                .body(buildErrorResponse(e.getMessage(), status));
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> handleException(MethodArgumentNotValidException e) {
         Map<String, String> errorFields = new HashMap<>();
