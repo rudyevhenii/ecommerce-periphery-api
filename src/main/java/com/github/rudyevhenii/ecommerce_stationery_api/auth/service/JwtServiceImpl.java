@@ -2,6 +2,7 @@ package com.github.rudyevhenii.ecommerce_stationery_api.auth.service;
 
 import com.github.rudyevhenii.ecommerce_stationery_api.exception.InvalidJwtTokenException;
 import com.github.rudyevhenii.ecommerce_stationery_api.exception.JwtTokenExpirationException;
+import com.github.rudyevhenii.ecommerce_stationery_api.user.UserEntity;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.JwtException;
@@ -16,6 +17,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Date;
+import java.util.UUID;
 import java.util.function.Function;
 
 @Service
@@ -43,18 +45,21 @@ public class JwtServiceImpl implements JwtService {
     }
 
     @Override
-    public String extractEmail(String token) {
-        return extractClaims(Claims::getSubject, token);
+    public UUID extractSubject(String token) {
+        return UUID.fromString(extractClaims(Claims::getSubject, token));
     }
 
     @Override
     public boolean isTokenValid(String token, UserDetails userDetails) {
-        return !isTokenExpired(token) && userDetails.getUsername().equals(extractEmail(token));
+        UserEntity user = (UserEntity) userDetails;
+        return !isTokenExpired(token) && user.getId().equals(extractSubject(token));
     }
 
     private String generateToken(UserDetails userDetails, long expiration) {
+        UserEntity user = (UserEntity) userDetails;
+
         return Jwts.builder()
-                .subject(userDetails.getUsername())
+                .subject(user.getId().toString())
                 .claim(ROLES, userDetails.getAuthorities())
                 .issuedAt(Date.from(Instant.now()))
                 .expiration(Date.from(Instant.now().plus(expiration, ChronoUnit.MILLIS)))
@@ -63,8 +68,8 @@ public class JwtServiceImpl implements JwtService {
     }
 
     private boolean isTokenExpired(String token) {
-        return extractClaims(Claims::getIssuedAt, token)
-                .after(Date.from(Instant.now()));
+        return extractClaims(Claims::getExpiration, token)
+                .before(Date.from(Instant.now()));
     }
 
     private <T> T extractClaims(Function<Claims, T> claimsFunc, String token) {

@@ -21,6 +21,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -55,9 +56,9 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public TokenResponseDto refreshToken(RefreshTokenRequestDto refreshToken) {
-        String email = jwtService.extractEmail(refreshToken.getRefreshToken());
-        UserEntity userEntity = userRepository.findByEmail(email)
-                .orElseThrow(() -> new ResourceNotFoundException("User does not exist with email: %s".formatted(email)));
+        UUID userId = jwtService.extractSubject(refreshToken.getRefreshToken());
+        UserEntity userEntity = userRepository.findById(userId)
+                .orElseThrow(() -> new ResourceNotFoundException("User does not exist"));
 
         if (!jwtService.isTokenValid(refreshToken.getRefreshToken(), userEntity)) {
             throw new JwtTokenExpirationException("Token is invalid for this user");

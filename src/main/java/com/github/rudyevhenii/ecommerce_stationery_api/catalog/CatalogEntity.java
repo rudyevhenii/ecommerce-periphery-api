@@ -1,6 +1,7 @@
 package com.github.rudyevhenii.ecommerce_stationery_api.catalog;
 
 import com.github.rudyevhenii.ecommerce_stationery_api.product.ProductEntity;
+import com.github.rudyevhenii.ecommerce_stationery_api.promotion.PromotionEntity;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -54,6 +55,10 @@ public class CatalogEntity {
     @OneToMany(mappedBy = "catalog", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     @Builder.Default
     private List<ProductEntity> products = new ArrayList<>();
+
+    @OneToMany(mappedBy = "catalog", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @Builder.Default
+    private List<PromotionEntity> promotions = new ArrayList<>();
 
     public void addProduct(ProductEntity product) {
         products.add(product);
