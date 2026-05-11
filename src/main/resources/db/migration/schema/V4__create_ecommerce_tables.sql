@@ -24,7 +24,8 @@ CREATE TABLE orders (
     id UUID PRIMARY KEY,
     shipping_address TEXT NOT NULL,
     order_date TIMESTAMP WITHOUT TIME ZONE NOT NULL,
-    total_amount DECIMAL(10,2) NOT NULL,
+    total_amount_amount DECIMAL(10,2) NOT NULL,
+    total_amount_currency VARCHAR(3) NOT NULL DEFAULT 'USD',
     delivery_status VARCHAR(50) NOT NULL,
     user_id UUID NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
     created_at TIMESTAMP WITHOUT TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -37,7 +38,8 @@ CREATE TABLE order_items (
     product_id UUID NOT NULL REFERENCES products(id) ON DELETE CASCADE,
     order_id UUID NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
     quantity INT NOT NULL CHECK (quantity > 0),
-    price_at_purchase DECIMAL(10,2) NOT NULL,
+    price_at_purchase_amount DECIMAL(10,2) NOT NULL,
+    price_at_purchase_currency VARCHAR(3) NOT NULL DEFAULT 'USD',
     created_at TIMESTAMP WITHOUT TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP WITHOUT TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
 );

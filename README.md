@@ -95,7 +95,12 @@ Flyway automatically seeds a default Admin user for quick testing:
 - **Password:** `admin123`
 
 ## 🧭 Architecture & Code Quality
+- **Tactical Domain-Driven Design (DDD):**
+    - **Rich Domain Model:** The `Order` entity serves as a true **Aggregate Root**. It fully encapsulates its internal state (no public setters) and exposes only behavior-rich business methods (e.g., `addItem`, `changeDeliveryStatus`).
+    - **Value Objects:** Introduced `Money` (guarantees non-negative amounts and consistent currency) and `Address` (ensures non-empty values) to enforce business invariants directly at the type level, preventing invalid data instantiation.
+    - **Domain Events Dispatcher:** Utilizes Spring Data's `AbstractAggregateRoot` to automatically register and dispatch domain events (e.g., `OrderCreatedEvent`, `OrderDeliveredEvent`) within the transactional boundary upon repository saves.
+    - **Command Handler Pattern:** The complex order creation use case is isolated into a dedicated `CreateOrderCommandHandler`, strictly separating state-mutating commands from standard query operations.
 - **Strategy Pattern:** Used extensively in the Pricing Service to cleanly decouple bulk, promotion, and loyalty discount rules.
-- **Immutability:** Extensive use of Java `Record` classes for Data Transfer Objects (DTOs) to ensure thread safety and predictability.
-- **Centralized Error Handling:** `GlobalExceptionHandler` intercepts exceptions (e.g., `InsufficientStockException`) and returns standardized RFC 7807 problem details.
-- **Clean Contracts:** MapStruct is utilized for strictly mapping boundaries between Domain Entities and API representations.
+- **Immutability:** Extensive use of Java `Record` classes for Data Transfer Objects (DTOs) and Domain Events to ensure thread safety and predictability.
+- **Centralized Error Handling:** `GlobalExceptionHandler` intercepts domain exceptions (e.g., `IllegalArgumentException`, `IllegalStateException`) and returns standardized RFC 7807 problem details mapped to appropriate HTTP status codes (e.g., 400 Bad Request, 409 Conflict).
+- **Clean Contracts:** MapStruct is utilized for strictly mapping boundaries between rich Domain Entities and API representations, seamlessly unpacking Value Objects into flat DTOs.

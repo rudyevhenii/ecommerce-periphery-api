@@ -1,5 +1,6 @@
 package com.github.rudyevhenii.ecommerce_stationery_api.order.service;
 
+import com.github.rudyevhenii.ecommerce_stationery_api.order.Money;
 import com.github.rudyevhenii.ecommerce_stationery_api.order.OrderEntity;
 import com.github.rudyevhenii.ecommerce_stationery_api.order.service.strategy.DiscountStrategy;
 import com.github.rudyevhenii.ecommerce_stationery_api.user.UserEntity;
@@ -17,20 +18,26 @@ public class PricingServiceImpl implements PricingService {
 
     @Override
     public void calculateAndApplyDiscounts(OrderEntity order, UserEntity user) {
-        order.setTotalAmount(order.getSubtotal());
-        order.setTotalDiscount(BigDecimal.ZERO);
+        String currency = order.getSubtotal().getCurrency();
+        order.applyDiscounts(order.getSubtotal(), new Money(BigDecimal.ZERO, currency));
 
         for (DiscountStrategy strategy : discountStrategies) {
-            strategy.applyDiscount(order, user).forEach(
-                    orderDiscount -> {
-                        order.addAppliedDiscount(orderDiscount);
-                        order.setTotalDiscount(order.getTotalDiscount().add(orderDiscount.getAmountSaved()));
-                        order.setTotalAmount(order.getTotalAmount().subtract(orderDiscount.getAmountSaved()));
-                    });
-        }
+            strategy.applyDiscount(order, user).forEach(orderDiscount -> {
+                order.addAppliedDiscount(orderDiscount);
 
-        if (order.getTotalAmount().compareTo(BigDecimal.ZERO) < 0) {
-            order.setTotalAmount(BigDecimal.ZERO);
+                Money discountAmount = new Money(orderDiscount.getAmountSaved(), currency);
+
+                BigDecimal potentialTotal = order.getTotalAmount().getAmount().subtract(discountAmount.getAmount());
+
+                if (potentialTotal.compareTo(BigDecimal.ZERO) < 0) {
+                    potentialTotal = BigDecimal.ZERO;
+                }
+
+                Money newTotal = new Money(potentialTotal, currency);
+                Money newDiscount = order.getTotalDiscount().add(discountAmount);
+
+                order.applyDiscounts(newTotal, newDiscount);
+            });
         }
     }
 }

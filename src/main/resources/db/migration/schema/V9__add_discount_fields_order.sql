@@ -1,11 +1,7 @@
 ALTER TABLE orders
-    ADD subtotal DECIMAL(10, 2);
+    ADD subtotal_amount DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
+    ADD subtotal_currency VARCHAR(3) NOT NULL DEFAULT 'USD';
 
 ALTER TABLE orders
-    ADD total_discount DECIMAL(10, 2);
-
-ALTER TABLE orders
-    ALTER COLUMN subtotal SET NOT NULL;
-
-ALTER TABLE orders
-    ALTER COLUMN total_discount SET NOT NULL;
+    ADD total_discount_amount DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
+    ADD total_discount_currency VARCHAR(3) NOT NULL DEFAULT 'USD';

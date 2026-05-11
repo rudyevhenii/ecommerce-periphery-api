@@ -16,10 +16,16 @@ public interface OrderMapper {
     @Mapping(target = "userId", source = "user.id")
     @Mapping(target = "firstName", source = "user.firstName")
     @Mapping(target = "lastName", source = "user.lastName")
+    @Mapping(target = "shippingAddress", source = "shippingAddress.fullAddress")
+    @Mapping(target = "subtotal", source = "subtotal.amount")
+    @Mapping(target = "totalDiscount", source = "totalDiscount.amount")
+    @Mapping(target = "totalAmount", source = "totalAmount.amount")
+    @Mapping(target = "currency", source = "totalAmount.currency")
     OrderResponseDto toDto(OrderEntity entity);
 
     @Mapping(target = "productId", source = "product.id")
     @Mapping(target = "productName", source = "product.name")
+    @Mapping(target = "priceAtPurchase", source = "priceAtPurchase.amount")
     OrderItemResponseDto toOrderItemDto(OrderItemEntity entity);
 
     OrderDiscountResponseDto toOrderDiscountDto(OrderDiscountEntity entity);

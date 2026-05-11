@@ -1,8 +1,12 @@
 package com.github.rudyevhenii.ecommerce_stationery_api.order.api;
 
+import com.github.rudyevhenii.ecommerce_stationery_api.order.OrderEntity;
+import com.github.rudyevhenii.ecommerce_stationery_api.order.command.CreateOrderCommand;
 import com.github.rudyevhenii.ecommerce_stationery_api.order.dto.CreateOrderDto;
 import com.github.rudyevhenii.ecommerce_stationery_api.order.dto.OrderResponseDto;
 import com.github.rudyevhenii.ecommerce_stationery_api.order.dto.UpdateOrderStatusDto;
+import com.github.rudyevhenii.ecommerce_stationery_api.order.handler.CreateOrderCommandHandler;
+import com.github.rudyevhenii.ecommerce_stationery_api.order.mapper.OrderMapper;
 import com.github.rudyevhenii.ecommerce_stationery_api.order.service.OrderService;
 import com.github.rudyevhenii.ecommerce_stationery_api.user.UserEntity;
 import jakarta.validation.Valid;
@@ -27,6 +31,8 @@ import java.util.UUID;
 public class OrderController implements OrderApi {
 
     private final OrderService orderService;
+    private final OrderMapper orderMapper;
+    private final CreateOrderCommandHandler orderCommandHandler;
 
     @Override
     @GetMapping("/{id}")
@@ -46,9 +52,9 @@ public class OrderController implements OrderApi {
     @PostMapping
     public ResponseEntity<OrderResponseDto> createOrder(@Valid @RequestBody CreateOrderDto dto,
                                                         @AuthenticationPrincipal UserEntity user) {
-        OrderResponseDto response = orderService.createOrder(user.getId(), dto);
+        OrderEntity createdOrder = orderCommandHandler.handle(buildOrderCommand(dto, user));
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(response);
+                .body(orderMapper.toDto(createdOrder));
     }
 
     @Override
@@ -64,6 +70,14 @@ public class OrderController implements OrderApi {
                                                   @Valid @RequestBody UpdateOrderStatusDto dto) {
         orderService.updateOrderStatus(id, dto);
         return ResponseEntity.noContent()
+                .build();
+    }
+
+    private CreateOrderCommand buildOrderCommand(CreateOrderDto dto, UserEntity user) {
+        return CreateOrderCommand.builder()
+                .userId(user.getId())
+                .shippingAddress(dto.shippingAddress())
+                .items(dto.items())
                 .build();
     }
 }
