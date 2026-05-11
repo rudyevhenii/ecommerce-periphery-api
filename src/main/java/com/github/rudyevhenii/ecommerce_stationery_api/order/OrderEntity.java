@@ -44,6 +44,9 @@ public class OrderEntity extends AbstractAggregateRoot<OrderEntity> {
     private UUID id;
 
     @Embedded
+    @AttributeOverrides({
+            @AttributeOverride(name = "fullAddress", column = @Column(name = "shipping_address", nullable = false))
+    })
     private Address shippingAddress;
 
     @Column(nullable = false)
@@ -134,7 +137,8 @@ public class OrderEntity extends AbstractAggregateRoot<OrderEntity> {
 
     public void changeDeliveryStatus(DeliveryStatus newStatus) {
         if (!this.deliveryStatus.canTransitionTo(newStatus)) {
-            throw new IllegalStateException("Invalid transition from " + this.deliveryStatus + " to " + newStatus);
+            throw new IllegalStateException("Invalid transition: Order status cannot be changed from '%s' to '%s'."
+                    .formatted(this.deliveryStatus, newStatus));
         }
         this.deliveryStatus = newStatus;
     }

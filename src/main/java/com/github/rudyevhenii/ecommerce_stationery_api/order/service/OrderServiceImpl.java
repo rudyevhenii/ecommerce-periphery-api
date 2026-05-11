@@ -1,6 +1,5 @@
 package com.github.rudyevhenii.ecommerce_stationery_api.order.service;
 
-import com.github.rudyevhenii.ecommerce_stationery_api.exception.InvalidOrderStatusTransitionException;
 import com.github.rudyevhenii.ecommerce_stationery_api.exception.ResourceNotFoundException;
 import com.github.rudyevhenii.ecommerce_stationery_api.order.DeliveryStatus;
 import com.github.rudyevhenii.ecommerce_stationery_api.order.OrderEntity;
@@ -9,9 +8,8 @@ import com.github.rudyevhenii.ecommerce_stationery_api.order.dto.UpdateOrderStat
 import com.github.rudyevhenii.ecommerce_stationery_api.order.event.OrderDeliveredEvent;
 import com.github.rudyevhenii.ecommerce_stationery_api.order.mapper.OrderMapper;
 import com.github.rudyevhenii.ecommerce_stationery_api.order.repository.OrderRepository;
-import com.github.rudyevhenii.ecommerce_stationery_api.product.ProductEntity;
-import com.github.rudyevhenii.ecommerce_stationery_api.product.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,12 +17,12 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.UUID;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class OrderServiceImpl implements OrderService {
 
     private final OrderRepository orderRepository;
-    private final ProductRepository productRepository;
     private final OrderMapper orderMapper;
     private final ApplicationEventPublisher publisher;
 
@@ -54,27 +52,15 @@ public class OrderServiceImpl implements OrderService {
     @Transactional
     public void updateOrderStatus(UUID id, UpdateOrderStatusDto dto) {
         OrderEntity order = findOrderById(id);
+        DeliveryStatus oldStatus = order.getDeliveryStatus();
+        DeliveryStatus newStatus = dto.getDeliveryStatus();
 
-        validateOrderDeliveryStatus(order.getDeliveryStatus(), dto.getDeliveryStatus());
         order.changeDeliveryStatus(dto.getDeliveryStatus());
 
         if (dto.getDeliveryStatus().equals(DeliveryStatus.DELIVERED)) {
             publisher.publishEvent(new OrderDeliveredEvent(order.getUser().getId()));
         }
-    }
-
-    private ProductEntity findProductById(UUID productId) {
-        return productRepository.findById(productId)
-                .orElseThrow(() -> new ResourceNotFoundException("Product not found with id: %s"
-                        .formatted(productId)));
-    }
-
-    private void validateOrderDeliveryStatus(DeliveryStatus currentStatus, DeliveryStatus newStatus) {
-        if (!currentStatus.canTransitionTo(newStatus)) {
-            throw new InvalidOrderStatusTransitionException(
-                    "Invalid transition: Order status cannot be changed from '%s' to '%s'."
-                            .formatted(currentStatus, newStatus));
-        }
+        log.info("Order [{}] status successfully changed: {} -> {}", id, oldStatus, newStatus);
     }
 
     private OrderEntity findOrderById(UUID id) {

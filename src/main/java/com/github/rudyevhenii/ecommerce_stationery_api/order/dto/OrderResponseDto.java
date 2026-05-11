@@ -16,6 +16,7 @@ public record OrderResponseDto(
         BigDecimal subtotal,
         BigDecimal totalDiscount,
         BigDecimal totalAmount,
+        String currency,
         DeliveryStatus deliveryStatus,
         String shippingAddress,
         List<OrderItemResponseDto> orderItems,

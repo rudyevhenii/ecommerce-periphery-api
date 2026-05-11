@@ -20,6 +20,7 @@ public interface OrderMapper {
     @Mapping(target = "subtotal", source = "subtotal.amount")
     @Mapping(target = "totalDiscount", source = "totalDiscount.amount")
     @Mapping(target = "totalAmount", source = "totalAmount.amount")
+    @Mapping(target = "currency", source = "totalAmount.currency")
     OrderResponseDto toDto(OrderEntity entity);
 
     @Mapping(target = "productId", source = "product.id")

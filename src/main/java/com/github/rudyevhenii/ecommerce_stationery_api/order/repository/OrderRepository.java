@@ -14,7 +14,7 @@ public interface OrderRepository extends JpaRepository<OrderEntity, UUID> {
     List<OrderEntity> findByUserId(UUID userId);
 
     @Query("""
-            SELECT COALESCE(SUM(o.totalAmount), 0)
+            SELECT SUM(o.totalAmount.amount)
             FROM OrderEntity o
             WHERE o.user.id = :userId
             AND o.deliveryStatus = 'DELIVERED'
