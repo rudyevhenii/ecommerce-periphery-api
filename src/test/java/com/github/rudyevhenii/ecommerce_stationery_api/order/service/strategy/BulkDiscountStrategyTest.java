@@ -1,9 +1,10 @@
 package com.github.rudyevhenii.ecommerce_stationery_api.order.service.strategy;
 
+import com.github.rudyevhenii.ecommerce_stationery_api.order.Address;
 import com.github.rudyevhenii.ecommerce_stationery_api.order.DiscountType;
 import com.github.rudyevhenii.ecommerce_stationery_api.order.OrderDiscountEntity;
 import com.github.rudyevhenii.ecommerce_stationery_api.order.OrderEntity;
-import com.github.rudyevhenii.ecommerce_stationery_api.order.OrderItemEntity;
+import com.github.rudyevhenii.ecommerce_stationery_api.product.ProductEntity;
 import com.github.rudyevhenii.ecommerce_stationery_api.user.UserEntity;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -13,8 +14,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.math.BigDecimal;
 import java.util.List;
 
-import static com.github.rudyevhenii.ecommerce_stationery_api.order.service.strategy.BulkDiscountStrategyTest.TestResources.buildOrderItem;
-import static com.github.rudyevhenii.ecommerce_stationery_api.order.service.strategy.BulkDiscountStrategyTest.TestResources.buildOrderWithItems;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @ExtendWith(MockitoExtension.class)
@@ -25,7 +24,7 @@ public class BulkDiscountStrategyTest {
 
     @Test
     void givenQuantityBelowOrEqualThreshold_applyDiscount_shouldReturnEmptyList() {
-        OrderEntity order = buildOrderWithItems(50, new BigDecimal("10.00"));
+        OrderEntity order = TestResources.buildOrderWithItems(50, new BigDecimal("10.00"));
         UserEntity user = new UserEntity();
 
         List<OrderDiscountEntity> result = bulkDiscountStrategy.applyDiscount(order, user);
@@ -35,7 +34,7 @@ public class BulkDiscountStrategyTest {
 
     @Test
     void givenQuantityAboveThreshold_applyDiscount_shouldCalculateCorrectDiscount() {
-        OrderEntity order = buildOrderWithItems(100, new BigDecimal("10.00"));
+        OrderEntity order = TestResources.buildOrderWithItems(100, new BigDecimal("10.00"));
         UserEntity user = new UserEntity();
 
         List<OrderDiscountEntity> result = bulkDiscountStrategy.applyDiscount(order, user);
@@ -49,9 +48,11 @@ public class BulkDiscountStrategyTest {
 
     @Test
     void givenMultipleItemsSomeAboveThreshold_applyDiscount_shouldApplyOnlyToEligibleItems() {
-        OrderEntity order = new OrderEntity();
-        order.addOrderItem(buildOrderItem(10, new BigDecimal("10.00")));
-        order.addOrderItem(buildOrderItem(200, new BigDecimal("10.00")));
+        OrderEntity order = TestResources.buildOrderWithItems(10, new BigDecimal("10.00"));
+
+        ProductEntity bulkProduct = ProductEntity.builder().price(new BigDecimal("10.00")).build();
+        order.addItem(bulkProduct, 200);
+
         UserEntity user = new UserEntity();
 
         List<OrderDiscountEntity> result = bulkDiscountStrategy.applyDiscount(order, user);
@@ -62,16 +63,14 @@ public class BulkDiscountStrategyTest {
 
     static class TestResources {
         public static OrderEntity buildOrderWithItems(int quantity, BigDecimal price) {
-            OrderEntity order = new OrderEntity();
-            order.addOrderItem(buildOrderItem(quantity, price));
-            return order;
-        }
+            UserEntity user = new UserEntity();
+            Address address = new Address("123 Test Ave");
+            OrderEntity order = OrderEntity.create(user, address);
 
-        public static OrderItemEntity buildOrderItem(int quantity, BigDecimal price) {
-            return OrderItemEntity.builder()
-                    .quantity(quantity)
-                    .priceAtPurchase(price)
-                    .build();
+            ProductEntity product = ProductEntity.builder().price(price).build();
+            order.addItem(product, quantity);
+
+            return order;
         }
     }
 }
