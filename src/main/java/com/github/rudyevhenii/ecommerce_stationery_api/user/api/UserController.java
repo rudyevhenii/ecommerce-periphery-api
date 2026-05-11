@@ -23,7 +23,7 @@ public class UserController implements UserApi {
     private final UserService userService;
 
     @Override
-    @GetMapping
+    @GetMapping("/me")
     public ResponseEntity<UserResponseDto> viewProfile(@AuthenticationPrincipal UserEntity user) {
         UserResponseDto response = userService.viewProfile(user.getId());
         return ResponseEntity.ok(response);
