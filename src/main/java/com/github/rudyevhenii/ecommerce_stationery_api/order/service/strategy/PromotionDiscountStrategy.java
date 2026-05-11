@@ -38,14 +38,14 @@ public class PromotionDiscountStrategy implements DiscountStrategy {
                 for (OrderItemEntity item : order.getOrderItems()) {
                     if (item.getProduct().getCatalog() != null &&
                             item.getProduct().getCatalog().getId().equals(promotion.getCatalog().getId())) {
-                        BigDecimal itemSubtotal = item.getPriceAtPurchase()
+                        BigDecimal itemSubtotal = item.getPriceAtPurchase().getAmount()
                                 .multiply(BigDecimal.valueOf(item.getQuantity()));
 
                         amountSaved = amountSaved.add(calculateDiscount(itemSubtotal, percentage));
                     }
                 }
             } else if (promotion.getType().equals(PromotionType.TIME_BASED)) {
-                BigDecimal currentAmount = order.getTotalAmount();
+                BigDecimal currentAmount = order.getTotalAmount().getAmount();
                 amountSaved = amountSaved.add(calculateDiscount(currentAmount, percentage));
             }
             if (amountSaved.compareTo(BigDecimal.ZERO) > 0) {

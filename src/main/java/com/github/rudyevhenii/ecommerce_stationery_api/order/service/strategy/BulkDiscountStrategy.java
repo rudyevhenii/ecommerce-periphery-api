@@ -27,7 +27,9 @@ public class BulkDiscountStrategy implements DiscountStrategy {
 
         for (OrderItemEntity item : order.getOrderItems()) {
             if (item.getQuantity() > BULK_QUANTITY_THRESHOLD) {
-                BigDecimal itemSubtotal = item.getPriceAtPurchase().multiply(BigDecimal.valueOf(item.getQuantity()));
+                BigDecimal itemSubtotal = item.getPriceAtPurchase()
+                        .getAmount()
+                        .multiply(BigDecimal.valueOf(item.getQuantity()));
 
                 BigDecimal percentage = toMultiplier(PERCENTAGE_DISCOUNT);
                 totalBulkDiscount = totalBulkDiscount.add(calculateDiscount(itemSubtotal, percentage));

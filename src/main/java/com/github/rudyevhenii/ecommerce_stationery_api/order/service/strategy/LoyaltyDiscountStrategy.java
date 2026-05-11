@@ -26,7 +26,7 @@ public class LoyaltyDiscountStrategy implements DiscountStrategy {
             return Collections.emptyList();
         }
 
-        BigDecimal currentTotal = order.getTotalAmount();
+        BigDecimal currentTotal = order.getTotalAmount().getAmount();
         BigDecimal percentage = toMultiplier(loyaltyTier.getDiscountMultiplier());
         BigDecimal discountAmount = calculateDiscount(currentTotal, percentage);
 
